@@ -4,6 +4,7 @@ import com.google.gson.reflect.TypeToken;
 import carpet.CarpetServer;
 import feca.FeCA;
 import feca.function.command.CommandObserverFreezeAreas;
+import feca.util.AABBUtils;
 import feca.util.ConfigManager;
 import ml.mypals.ryansserverrenderingkit.builders.shapeBuilders.ShapeGenerator;
 import ml.mypals.ryansserverrenderingkit.shape.Shape;
@@ -17,7 +18,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.jspecify.annotations.NonNull;
@@ -42,13 +42,12 @@ public final class ObserverFreezeAreasOverlay {
 
     /// 棱不透明、面半透明：面太实会挡住区域内部
     private static final Color EDGE_COLOR = new Color(1.0f, 0.1f, 0.1f, 1.0f);
-    private static final Color FACE_COLOR = new Color(1.0f, 0.1f, 0.1f, 0.1f);
+    private static final Color FACE_COLOR = new Color(1.0f, 0.1f, 0.1f, 0.15f);
 
     /// 不能太小：RRK 的 {@code sanitizeThickness} 会把 {@code <= 0.0001} 兜底成 0.05，反而更粗
-    private static final float EDGE_WIDTH = 0.01F;
+    private static final float EDGE_WIDTH = 0.02F;
 
     /// 形状 id 的命名空间与路径前缀
-    private static final String SHAPE_NAMESPACE = "feca";
     private static final String SHAPE_ROOT = "observer_freeze_areas";
 
     /// 订阅者(UUID)，持久化到配置，重启后无需重新订阅
@@ -171,12 +170,12 @@ public final class ObserverFreezeAreasOverlay {
         }
     }
 
-    /// 注册一个区域的形状：1 个只画面的 {@link BoxShape} + 12 条 {@link LineShape} 棱
-    ///
-    /// @apiNote 棱不用 {@code BoxShape.renderWireframe}：它把每条棱拆成独立的方块 Display，
-    /// 小线宽下相邻方块之间会露缝（看起来像虚线）；方块 Display 也不吃 glow 颜色，显示为白色
-    private static void create(@NonNull MinecraftServer server, @NonNull ResourceKey<Level> dimension,
-                               @NonNull Collection<AABB> boxes, @NonNull Map<AABB, Identifier> current) {
+    private static void create(
+            @NonNull MinecraftServer server,
+            @NonNull ResourceKey<Level> dimension,
+            @NonNull Collection<AABB> boxes,
+            @NonNull Map<AABB, Identifier> current
+    ) {
         final ServerLevel level = server.getLevel(dimension);
         if (level == null) return;
 
@@ -184,20 +183,33 @@ public final class ObserverFreezeAreasOverlay {
             final Identifier id = shapeId(dimension, box);
             current.put(box, id);
 
-            final Shape face = ShapeGenerator.generateBox()
-                    .aabb(new Vec3(box.minX, box.minY, box.minZ), new Vec3(box.maxX, box.maxY, box.maxZ))
-                    .level(level)
-                    .color(FACE_COLOR)
-                    .seeThrough(true)
-                    .visibleTo(player -> isSubscribed(player.getUUID()))
-                    .build();
-            ShapeManagers.addShape(childId(id, "face"), face);
+            // 使用 6 个扁平的立方体(表现为面)表示
+            // 因为 RRk 的单个立方体在内侧不可见
+            final var ext = EDGE_WIDTH / 8;
 
-            final Vec3[][] edges = edgeSegments(box);
+            final var faces = AABBUtils.AABB2FaceDiagonals(box);
+            for (int i = 0; i < faces.length; i++) {
+                // 当边和方块重叠时，会被遮挡
+                // 分别将坐标拓展一点点，使其在重叠的方块两侧都可见
+                final var start = faces[i].start().add(-ext);
+                final var end   = faces[i].end  ().add(ext);
+
+                final Shape face = ShapeGenerator.generateBox()
+                        .aabb(start, end)
+                        .level(level)
+                        .color(FACE_COLOR)
+                        .seeThrough(false)
+                        .visibleTo(player -> isSubscribed(player.getUUID()))
+                        .build();
+                ShapeManagers.addShape(childId(id, "face_" + i), face);
+            }
+
+            final var edges = AABBUtils.edgeSegments(box);
             for (int i = 0; i < edges.length; i++) {
+                final var edge = edges[i].extend(EDGE_WIDTH / 2);
                 final Shape line = ShapeGenerator.generateLine()
-                        .start(edges[i][0])
-                        .end(edges[i][1])
+                        .start(edge.start())
+                        .end(edge.end())
                         .lineWidth(EDGE_WIDTH)
                         .level(level)
                         .color(EDGE_COLOR)
@@ -207,33 +219,6 @@ public final class ObserverFreezeAreasOverlay {
                 ShapeManagers.addShape(childId(id, "edge_" + i), line);
             }
         }
-    }
-
-    /// 区域的 12 条棱（底面 4 + 顶面 4 + 竖直 4）
-    ///
-    /// @apiNote 公开供组件测试校验几何
-    @Contract(pure = true)
-    public static @NonNull Vec3[][] edgeSegments(@NonNull AABB box) {
-        final Vec3[] c = {
-                new Vec3(box.minX, box.minY, box.minZ),
-                new Vec3(box.maxX, box.minY, box.minZ),
-                new Vec3(box.maxX, box.minY, box.maxZ),
-                new Vec3(box.minX, box.minY, box.maxZ),
-                new Vec3(box.minX, box.maxY, box.minZ),
-                new Vec3(box.maxX, box.maxY, box.minZ),
-                new Vec3(box.maxX, box.maxY, box.maxZ),
-                new Vec3(box.minX, box.maxY, box.maxZ),
-        };
-        final int[][] pairs = {
-                {0, 1}, {1, 2}, {2, 3}, {3, 0},   // 底面
-                {4, 5}, {5, 6}, {6, 7}, {7, 4},   // 顶面
-                {0, 4}, {1, 5}, {2, 6}, {3, 7},   // 竖直
-        };
-        final Vec3[][] result = new Vec3[pairs.length][];
-        for (int i = 0; i < pairs.length; i++) {
-            result[i] = new Vec3[]{c[pairs[i][0]], c[pairs[i][1]]};
-        }
-        return result;
     }
 
     /// 整组删除的前缀，必须带 {@code "/"}
@@ -261,7 +246,7 @@ public final class ObserverFreezeAreasOverlay {
     private static void clearAll() {
         if (SHAPES.isEmpty()) return;
         // 根前缀带 "/"，避免误删路径以 observer_freeze_areas 开头的其它形状
-        ShapeManagers.removeShapes(Identifier.fromNamespaceAndPath(SHAPE_NAMESPACE, SHAPE_ROOT + "/"));
+        ShapeManagers.removeShapes(FeCA.id(SHAPE_ROOT + "/"));
         SHAPES.clear();
     }
 
@@ -289,8 +274,7 @@ public final class ObserverFreezeAreasOverlay {
     ///
     /// @apiNote 坐标文本会带科学计数法（{@code 1.2E7}）与负号，都不是合法路径字符，故用哈希
     private static @NonNull Identifier shapeId(@NonNull ResourceKey<Level> dimension, @NonNull AABB box) {
-        return Identifier.fromNamespaceAndPath(SHAPE_NAMESPACE,
-                SHAPE_ROOT + "/" + dimension.identifier().getPath() + "/" + boxHash(box));
+        return FeCA.id(SHAPE_ROOT + "/" + dimension.identifier().getPath() + "/" + boxHash(box));
     }
 
     private static @NonNull String boxHash(@NonNull AABB box) {
