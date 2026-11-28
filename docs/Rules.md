@@ -174,6 +174,10 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 > **仅在 `fastOxidation` 启用时才实际生效**，
 > 关闭 `fastOxidation` 会一并停用本规则的全部配方。
 
+### 可烧制黏液块 (`smeltableSlimeBlock`)
+
+允许在熔炉内把**黏液块**烧制为**蜂蜜块**。
+
 ### 拾取范围拓展上限 (`itemPickupRangeExtendMax`)
 
 玩家可设置的最大额外水平拾取距离（掉落物与经验球）。

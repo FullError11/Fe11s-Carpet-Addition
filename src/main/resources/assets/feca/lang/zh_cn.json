@@ -134,6 +134,10 @@
 
     "carpet.rule.fastOxidationBoost.name": "快速氧化增强 (涂蜡)",
     "carpet.rule.fastOxidationBoost.desc": "扩展快速氧化，使涂蜡铜制品也能参与同样的配方；仅在 快速氧化(fastOxidation) 启用时生效",
+
+    "carpet.rule.smeltableSlimeBlock.name": "可烧制黏液块",
+    "carpet.rule.smeltableSlimeBlock.desc": "允许在熔炉内将黏液块烧制为蜂蜜块",
+
     "feca.msg.common.enterCommand": "输入命令到聊天框",
     "feca.msg.common.pageNumberOutOfRange": "页码 %d 不存在，请输入 %d ~ %d 间的数字",
     "feca.msg.common.inventoryFull": "背包内无空间",

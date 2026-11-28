@@ -134,6 +134,9 @@
     "carpet.rule.fastOxidationBoost.name": "Fast Oxidation Boost (Waxed)",
     "carpet.rule.fastOxidationBoost.desc": "Extends fast oxidation so that waxed copper takes part in the same recipes; Only takes effect while fast oxidation is enabled",
 
+    "carpet.rule.smeltableSlimeBlock.name": "Smeltable Slime Block",
+    "carpet.rule.smeltableSlimeBlock.desc": "Allows smelting slime blocks into honey blocks in a furnace",
+
     "feca.msg.common.enterCommand": "Type the command into the chat box",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",
     "feca.msg.common.inventoryFull": "No space in inventory",

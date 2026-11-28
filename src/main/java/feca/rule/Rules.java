@@ -274,6 +274,10 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL, RECIPE})
         @RuleImplBy(FastOxidationBoost.class)
         public static boolean fastOxidationBoost = false;
+
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(SmeltableSlimeBlock.class)
+        public static boolean smeltableSlimeBlock = false;
     }
 
     public static final class Command {
