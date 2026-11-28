@@ -7,7 +7,6 @@ import feca.FeCA;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
 import feca.function.command.CommandHome;
-import feca.registry.OnInitializeCallbackRegistry;
 import feca.util.EndServerTickTaskQueue;
 import feca.util.GameTime;
 import feca.util.PlayerUtils;
@@ -21,7 +20,7 @@ import net.minecraft.world.level.portal.TeleportTransition;
 
 public class Home {
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("home")
                         .requires(stack -> CommandHelper.canUseCommand(stack, CommandHome.getOption()))

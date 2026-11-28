@@ -1,6 +1,6 @@
 package feca.function.fn;
 
-import feca.registry.OnInitializeCallbackRegistry;
+import feca.FeCA;
 import feca.rule.Rules;
 import feca.rule.util.RuleImpl;
 import net.fabricmc.fabric.api.block.v1.FluidFlowEvents;
@@ -17,7 +17,7 @@ public class FakeBrittleIce implements RuleImpl {
     }
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             FluidFlowEvents.ALLOW.register(FluidTags.WATER.location(), (_, level, fluidPosition) -> {
                 if (isEnabled()) {
                     for (Direction direction : Direction.Plane.HORIZONTAL) {

@@ -1,7 +1,7 @@
 package feca.function.entity;
 
 import carpet.patches.EntityPlayerMPFake;
-import feca.registry.OnInitializeCallbackRegistry;
+import feca.FeCA;
 import feca.rule.Rules;
 import feca.rule.option.UndyingEntityOptions;
 import feca.rule.util.RuleImpl;
@@ -16,7 +16,7 @@ public class UndyingFakePlayer implements RuleImpl {
     }
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
                 ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, _) -> {
                     if (isEnabled()) {
                         if (entity instanceof EntityPlayerMPFake) {

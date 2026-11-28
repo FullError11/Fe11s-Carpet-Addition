@@ -3,10 +3,6 @@ package feca;
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
 import feca.command.FeCADebug;
-import feca.recipe.FeCARecipeManager;
-import feca.registry.OnInitializeCallbackRegistry;
-import feca.registry.OnReloadCallbackRegistry;
-import feca.registry.OnServerLoadedCallbackRegistry;
 import feca.rule.Rules;
 import feca.rule.util.RuleTranslator;
 import feca.util.ConfigManager;
@@ -25,7 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class FeCA implements ModInitializer, CarpetExtension {
 	public static final String MOD_ID = "feca";
@@ -42,23 +40,22 @@ public class FeCA implements ModInitializer, CarpetExtension {
 	public void onInitialize() {
 		if (FeCA.DEBUG) FeCADebug.register();
 
-		// Rules.initializeImplClasses 应该最早初始化
+		// Rules.initialize 应该最早初始化
 		// 因为规则的 impl类 初始化时会在 static 块注册回调
 		// 这些回调一般可能在 onInitialize 执行，所以必须尽早注册 (在执行前)
 		Rules.initialize();
 
 		CarpetServer.manageExtension(this);
 
-		// 必须晚于 Rules.initializeImplClasses 执行 (最好在 onInitialize 最后)
-		// 因为有些 callback 可能在类的 static 块内被注册，
-		// 执行过早可能导致其未被注册
-		OnInitializeCallbackRegistry.CALLBACKS.forEach(Runnable::run);
-
 		ServerTickEvents.END_SERVER_TICK.register(_ -> {
 			EndServerTickTaskQueue.tick();
 		});
 
-		LOGGER.info("feca.main initialized");
+		// 必须晚于 Rules.initialize 执行 (最好在 onInitialize 最后)
+		// 因为有些 callback 可能在类的 static 块内被注册，执行过早可能导致其未被注册
+		Callback.INITIALIZE.call(Runnable::run);
+
+		LOGGER.info("{}.main initialized", MOD_ID);
 	}
 
 	/* ==================== CarpetExtension ==================== */
@@ -71,9 +68,7 @@ public class FeCA implements ModInitializer, CarpetExtension {
 	@Override
 	public void onServerLoaded(MinecraftServer server) {
 		CarpetExtension.super.onServerLoaded(server);
-		OnServerLoadedCallbackRegistry.CALLBACKS.forEach(Runnable::run);
-
-		FeCARecipeManager.onServerLoaded(server);
+		Callback.SERVER_LOADED.call(f -> f.accept(server));
 
 		Path worldRoot = server.getWorldPath(LevelResource.ROOT);
 		CONFIG.setPathAndLoad(worldRoot.resolve("FeCAConfig.json").toString());
@@ -82,19 +77,21 @@ public class FeCA implements ModInitializer, CarpetExtension {
 	@Override
 	public void onServerClosed(MinecraftServer server) {
 		CarpetExtension.super.onServerClosed(server);
-		FeCARecipeManager.onServerClosed();
+
+		Callback.SERVER_CLOSED.call(f -> f.accept(server));
+
 		CONFIG.saveAndRelease();
 	}
 
 	@Override
 	public void onReload(MinecraftServer server) {
-		OnReloadCallbackRegistry.CALLBACKS.forEach(Runnable::run);
+		Callback.RELOAD.call(f -> f.accept(server));
 	}
 
 	@Override
 	public void onGameStarted() {
 		CarpetExtension.super.onGameStarted();
-		Rules.parse();
+		Callback.GAME_STARTED.call(Runnable::run);
 	}
 
 	/* ==================== debug ==================== */
@@ -102,4 +99,23 @@ public class FeCA implements ModInitializer, CarpetExtension {
 
 	/* ==================== config ==================== */
 	public static final ConfigManager CONFIG = new ConfigManager("FeCAConfig.json");
+
+	/* ==================== callback ==================== */
+	public interface Callback {
+		class Callbacks<F> {
+			private final ArrayList<F> callbacks = new ArrayList<>();
+
+			public void register(F func) { callbacks.add(func); }
+			void call(Consumer<F> caller) { callbacks.forEach(caller); }
+		}
+		class MCServerCallback extends Callbacks<Consumer<MinecraftServer>> {
+			public void register(Runnable runnable) { register(_ -> runnable.run()); }
+		}
+
+		Callbacks<Runnable>	INITIALIZE 		= new Callbacks<>();
+		MCServerCallback 	SERVER_LOADED 	= new MCServerCallback();
+		MCServerCallback 	SERVER_CLOSED 	= new MCServerCallback();
+		MCServerCallback 	RELOAD 			= new MCServerCallback();
+		Callbacks<Runnable>	GAME_STARTED 	= new Callbacks<>();
+	}
 }

@@ -3,6 +3,7 @@ package feca.rule;
 import carpet.CarpetServer;
 import carpet.api.settings.Rule;
 import carpet.api.settings.Validators;
+import feca.FeCA;
 import feca.function.block.*;
 import feca.function.command.CommandHome;
 import feca.function.command.CommandObserverFreezeAreas;
@@ -66,9 +67,7 @@ public final class Rules {
         });
     }
 
-    public static void parse() {
-        GROUPS.forEach(CarpetServer.settingsManager::parseSettingsClass);
-    }
+
 
     interface Category {
         String FECA = "FeCA";
@@ -80,6 +79,10 @@ public final class Rules {
             Fn.class,       Recipe.class,   Command.class,
             InfinityInventory.class
     );
+
+    static {
+        FeCA.Callback.GAME_STARTED.register(() -> GROUPS.forEach(CarpetServer.settingsManager::parseSettingsClass));
+    }
 
     public static final class World {
         private World() {}

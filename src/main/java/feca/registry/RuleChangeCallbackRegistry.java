@@ -2,6 +2,7 @@ package feca.registry;
 
 import carpet.CarpetServer;
 import carpet.api.settings.CarpetRule;
+import feca.FeCA;
 import feca.rule.util.RuleImpl;
 import net.minecraft.commands.CommandSourceStack;
 import org.jspecify.annotations.NonNull;
@@ -44,7 +45,7 @@ public class RuleChangeCallbackRegistry {
     }
 
     static {
-        OnServerLoadedCallbackRegistry.register(() -> {
+        FeCA.Callback.SERVER_LOADED.register(_ -> {
             CarpetServer.settingsManager.registerRuleObserver((source, changedRule, userInput) -> {
                 var entry = CALLBACKS.get(changedRule.name());
                 if (entry == null) return;

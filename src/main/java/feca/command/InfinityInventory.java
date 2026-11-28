@@ -24,7 +24,6 @@ import feca.function.util.InfinityInventoryStorage;
 import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.network.InfinityInventoryNetworking;
 import feca.util.ContainerHelper;
-import feca.registry.OnInitializeCallbackRegistry;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.option.CommandPermissionOptions;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -57,7 +56,7 @@ import static feca.function.infinityInventory.InfinityInventory.getStorage;
 
 public class InfinityInventory {
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> {
                 dispatcher.register(Commands.literal("infinityInventory")
                         .requires(stack -> CommandHelper.canUseCommand(stack, feca.function.infinityInventory.InfinityInventory.getOption()))

@@ -125,6 +125,5 @@ class FeCARecipeManagerTest {
         var handle = FeCARecipeManager.register(uniqueId("no-server"), new FakeRecipe());
         assertDoesNotThrow(handle::disable);
         assertDoesNotThrow(handle::enable);
-        assertDoesNotThrow(FeCARecipeManager::onServerClosed);
     }
 }

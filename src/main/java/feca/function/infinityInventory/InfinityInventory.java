@@ -3,7 +3,6 @@ package feca.function.infinityInventory;
 import feca.FeCA;
 import feca.function.util.InfinityInventoryStorage;
 import feca.network.InfinityInventoryNetworking;
-import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
 import feca.rule.option.CommandPermissionOptions;
 import feca.rule.util.RuleImpl;
@@ -23,7 +22,7 @@ import org.jspecify.annotations.NonNull;
 public class InfinityInventory implements RuleImpl {
     static {
         ClassForceLoader.load(feca.command.InfinityInventory.class);
-        OnInitializeCallbackRegistry.register(InfinityInventoryNetworking::register);
+        FeCA.Callback.INITIALIZE.register(InfinityInventoryNetworking::register);
     }
 
     public static CommandPermissionOptions getOption() {

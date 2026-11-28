@@ -13,7 +13,6 @@ import feca.command.util.PlayerExecutor;
 import feca.function.command.CommandObserverFreezeAreas;
 import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
 import feca.function.util.ObserverFreezeAreasOverlay;
-import feca.registry.OnInitializeCallbackRegistry;
 import feca.util.ChatPaginator;
 import feca.util.PhysUtils;
 import feca.util.PlayerUtils;
@@ -42,7 +41,7 @@ import static feca.command.util.CommandResult.*;
 
 public class ObserverFreezeAreas {
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("observerFreezeAreas")
                         .requires(ctx -> CommandHelper.canUseCommand(ctx, CommandObserverFreezeAreas.getOption()))

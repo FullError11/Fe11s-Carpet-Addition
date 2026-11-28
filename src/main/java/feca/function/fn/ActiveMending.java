@@ -1,6 +1,6 @@
 package feca.function.fn;
 
-import feca.registry.OnInitializeCallbackRegistry;
+import feca.FeCA;
 import feca.rule.Rules;
 import feca.rule.option.ActiveMendingOptions;
 import feca.rule.util.RuleImpl;
@@ -33,7 +33,7 @@ public class ActiveMending implements RuleImpl {
     }
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             ServerTickEvents.END_SERVER_TICK.register(server -> {
                 var mendingEnchantment = server.registryAccess().getOrThrow(Enchantments.MENDING);
                 server.getPlayerList().getPlayers().forEach(player -> {

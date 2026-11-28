@@ -1,6 +1,6 @@
 package feca.util;
 
-import feca.registry.OnReloadCallbackRegistry;
+import feca.FeCA;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +27,7 @@ import java.util.function.ToIntFunction;
 public class CraftingRecipeCaches {
     static {
         // 当 reload 时清空缓存
-        OnReloadCallbackRegistry.register(CraftingRecipeCaches::clear);
+        FeCA.Callback.RELOAD.register(CraftingRecipeCaches::clear);
     }
 
     /// 一组能产出同一物品的合成配方。

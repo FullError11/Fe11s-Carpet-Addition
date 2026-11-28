@@ -1,6 +1,6 @@
 package feca.function.fn;
 
-import feca.registry.OnInitializeCallbackRegistry;
+import feca.FeCA;
 import feca.rule.Rules;
 import feca.rule.option.CollectibleSpawnEggOptions;
 import feca.rule.util.RuleImpl;
@@ -34,7 +34,7 @@ public class CollectibleSpawnEgg implements RuleImpl {
     }
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             UseEntityCallback.EVENT.register((player, level, interactionHand, entity, _) -> {
                 if (getOption() ==  CollectibleSpawnEggOptions.BUCKET) {
                     if (player.getItemInHand(interactionHand).is(Items.BUCKET)) {

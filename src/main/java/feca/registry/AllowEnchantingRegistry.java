@@ -1,5 +1,6 @@
 package feca.registry;
 
+import feca.FeCA;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
 import net.fabricmc.fabric.api.util.TriState;
@@ -47,7 +48,7 @@ public class AllowEnchantingRegistry {
 
     // 如果 AllowEnchantingRegistry 被使用，则 static 块执行，符合预期
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, enchantingContext) -> {
                 if (enchantingContext == EnchantingContext.ACCEPTABLE) {
                     return enchantment.unwrapKey()

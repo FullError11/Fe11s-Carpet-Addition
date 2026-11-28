@@ -4,7 +4,6 @@ import com.google.gson.reflect.TypeToken;
 import carpet.CarpetServer;
 import feca.FeCA;
 import feca.function.command.CommandObserverFreezeAreas;
-import feca.registry.OnInitializeCallbackRegistry;
 import feca.util.ConfigManager;
 import ml.mypals.ryansserverrenderingkit.builders.shapeBuilders.ShapeGenerator;
 import ml.mypals.ryansserverrenderingkit.shape.Shape;
@@ -70,7 +69,7 @@ public final class ObserverFreezeAreasOverlay {
                 ConfigManager.ItemCodec.of(new TypeToken<Set<UUID>>() {}.getType())
         );
 
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             // 用 SERVER_STARTED 而不是 onServerLoaded：配置（含区域表）在 onServerLoaded 里读入，
             // 这里才能拿到最终状态做首次镜像
             ServerLifecycleEvents.SERVER_STARTED.register(_ -> rebuild());

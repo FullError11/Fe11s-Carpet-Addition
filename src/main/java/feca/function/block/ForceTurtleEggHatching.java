@@ -1,6 +1,6 @@
 package feca.function.block;
 
-import feca.registry.OnInitializeCallbackRegistry;
+import feca.FeCA;
 import feca.rule.Rules;
 import feca.rule.util.RuleImpl;
 import net.fabricmc.fabric.api.event.player.ItemEvents;
@@ -23,7 +23,7 @@ public class ForceTurtleEggHatching implements RuleImpl {
     }
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             ItemEvents.USE_ON.register(BlockItemIds.TURTLE_EGG.block().identifier(), ctx -> {
                 if (isEnabled()) {
                     var itemInHand = ctx.getItemInHand();

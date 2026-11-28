@@ -3,12 +3,12 @@ package feca.command;
 import carpet.utils.CommandHelper;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import feca.FeCA;
 import feca.command.argument.FloatArgument;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
 import feca.function.fn.CommandItemPickupRangeExtend;
 import feca.function.fn.ItemPickupRangeExtendMax;
-import feca.registry.OnInitializeCallbackRegistry;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -19,7 +19,7 @@ public class ItemPickupRangeExtend {
             FloatArgument.withRange("range", 0, ItemPickupRangeExtendMax.LIMIT_MAX);
 
     static {
-        OnInitializeCallbackRegistry.register(() -> {
+        FeCA.Callback.INITIALIZE.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("itemPickupRangeExtend")
                         .requires(stack -> CommandHelper.canUseCommand(stack, CommandItemPickupRangeExtend.getOption()))

@@ -218,7 +218,7 @@ public final class FeCARecipeManager {
     /* ==================== 生命周期 ==================== */
 
     /// 服务端世界加载完成后调用。
-    public static void onServerLoaded(@NonNull MinecraftServer server) {
+    private static void onServerLoaded(@NonNull MinecraftServer server) {
         FeCARecipeManager.server = server;
 
         if (!joinListenerRegistered) {
@@ -229,9 +229,21 @@ public final class FeCARecipeManager {
     }
 
     /// 服务端关闭后调用。
-    public static void onServerClosed() {
+    private static void onServerClosed() {
         FeCARecipeManager.server = null;
         recipesLoaded = false;
         dataPackRecipes = RecipeMap.EMPTY;
+    }
+
+    // IF HAS BUG, SEE HERE
+    //
+    // 需要确保 FeCARecipeMgr 在 SERVER_LOADED 前被初始化
+    // 否则会导致内部的 server 为 null
+    //
+    // 当前，这一点由 FeCA 的规则初始化架构保证
+    // FeCA -> Rules -> RuleImpl -> FeCARecipeMgr
+    static {
+        FeCA.Callback.SERVER_LOADED.register(FeCARecipeManager::onServerLoaded);
+        FeCA.Callback.SERVER_CLOSED.register(FeCARecipeManager::onServerClosed);
     }
 }
