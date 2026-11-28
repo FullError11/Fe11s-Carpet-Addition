@@ -1,7 +1,7 @@
 package feca.test.gametest;
 
 import feca.function.fn.LargeBucket;
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -56,7 +56,7 @@ public class LargeBucketGameTests {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> LargeBucket.setBucketContentCount(tag, 2));
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 
-        try (var ignored = GameTestRules.swap("largeBucket", true)) {
+        try (var ignored = TestRules.LARGE_BUCKET.apply(true)) {
             final var result = LargeBucket.useIfEnabled(level, player, InteractionHand.MAIN_HAND,
                     (BucketItem) Items.WATER_BUCKET);
 
@@ -72,7 +72,7 @@ public class LargeBucketGameTests {
         // 规则关闭时交还原版处理
         helper.setBlock(new BlockPos(0, 1, 0), Blocks.AIR);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        try (var ignored = GameTestRules.swap("largeBucket", false)) {
+        try (var ignored = TestRules.LARGE_BUCKET.apply(false)) {
             if (LargeBucket.useIfEnabled(level, player, InteractionHand.MAIN_HAND,
                     (BucketItem) Items.WATER_BUCKET).isPresent()) {
                 throw helper.assertionException("规则关闭时不应接管放水逻辑");

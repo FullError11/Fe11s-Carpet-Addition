@@ -2,7 +2,7 @@ package feca.test.gametest;
 
 import feca.function.fn.CollectibleSpawnEgg;
 import feca.rule.option.CollectibleSpawnEggOptions;
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -30,14 +30,14 @@ public class CollectibleSpawnEggGameTests {
 
         final var source = level.damageSources().playerAttack(player);
 
-        try (var ignored = GameTestRules.swap("collectibleSpawnEgg", CollectibleSpawnEggOptions.KILL)) {
+        try (var ignored = TestRules.collectibleSpawnEgg(CollectibleSpawnEggOptions.KILL)) {
             if (!CollectibleSpawnEgg.dropSpawnEggWhenDieIfEnabled(cow, level, source)) {
                 throw helper.assertionException("带精准采集击杀应掉落刷怪蛋");
             }
             helper.assertItemEntityCountIs(Items.COW_SPAWN_EGG, new BlockPos(0, 0, 0), 4.0, 1);
 
             // 规则关闭后不应再掉落
-            try (var ignored2 = GameTestRules.swap("collectibleSpawnEgg", CollectibleSpawnEggOptions.FALSE)) {
+            try (var ignored2 = TestRules.collectibleSpawnEgg(CollectibleSpawnEggOptions.FALSE)) {
                 if (CollectibleSpawnEgg.dropSpawnEggWhenDieIfEnabled(cow, level, source)) {
                     throw helper.assertionException("规则关闭时不应掉落刷怪蛋");
                 }

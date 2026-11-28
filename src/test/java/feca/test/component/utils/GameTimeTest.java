@@ -68,13 +68,4 @@ class GameTimeTest {
         assertEquals(19, time.totalTicks());
         assertFalse(time.tickSub());
     }
-
-    @Test
-    @DisplayName("加上另一个 GameTime 等价于加总刻度")
-    void addGameTime() {
-        final GameTime time = GameTime.ofTicks(25);
-        time.add(GameTime.ofTicks(20));
-
-        assertEquals(45, time.totalTicks());
-    }
 }

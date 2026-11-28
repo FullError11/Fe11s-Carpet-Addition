@@ -3,7 +3,7 @@ package feca.test.gametest;
 import feca.function.command.CommandObserverFreezeAreas;
 import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
 import feca.rule.option.CommandPermissionOptions;
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import ml.mypals.ryansserverrenderingkit.shape.Shape;
 import ml.mypals.ryansserverrenderingkit.shapeManagers.ShapeManagers;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -23,7 +23,7 @@ public class ObserverFreezeAreasOverlayGameTests {
     public void overlayRegistersShapesForRenderedArea(@NonNull GameTestHelper helper) {
         final var level = helper.getLevel();
 
-        try (var ignored = GameTestRules.swap("commandObserverFreezeAreas", CommandPermissionOptions.TRUE)) {
+        try (var ignored = TestRules.commandObserverFreezeAreas(CommandPermissionOptions.TRUE)) {
             addArea(helper);
 
             if (ShapeManagers.getShapeCount() == 0) {
@@ -47,7 +47,7 @@ public class ObserverFreezeAreasOverlayGameTests {
         final var dimension = helper.getLevel().dimension();
         final AABB area = areaAt(helper);
 
-        try (var ignored = GameTestRules.swap("commandObserverFreezeAreas", CommandPermissionOptions.TRUE)) {
+        try (var ignored = TestRules.commandObserverFreezeAreas(CommandPermissionOptions.TRUE)) {
             addArea(helper);
 
             if (!CommandObserverFreezeAreas.setRendered(dimension, area, false)) {
@@ -74,7 +74,7 @@ public class ObserverFreezeAreasOverlayGameTests {
 
     @GameTest
     public void overlayShapesBelongToSubscriberGate(@NonNull GameTestHelper helper) {
-        try (var ignored = GameTestRules.swap("commandObserverFreezeAreas", CommandPermissionOptions.TRUE)) {
+        try (var ignored = TestRules.commandObserverFreezeAreas(CommandPermissionOptions.TRUE)) {
             addArea(helper);
 
             final var shapes = ShapeManagers.getAllShapes();

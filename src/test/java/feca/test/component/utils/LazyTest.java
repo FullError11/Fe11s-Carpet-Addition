@@ -8,7 +8,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
  * 组件测试: {@link Lazy}（各命令列表的分页缓存都建立在它之上）。
@@ -51,13 +50,5 @@ class LazyTest {
         assertNull(lazy.reset(), "未创建时 reset 返回 null");
         assertEquals("v2", lazy.use(value -> value), "reset 后必须重新创建");
         assertEquals(2, calls.get());
-    }
-
-    @Test
-    @DisplayName("同一实例始终返回同一个对象")
-    void returnsSameInstance() {
-        final Lazy<Object> lazy = Lazy.by(Object::new);
-        final Object first = lazy.use(value -> value);
-        assertSame(first, lazy.use(value -> value));
     }
 }

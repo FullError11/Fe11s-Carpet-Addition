@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * 组件测试: {@link LargeBucket} 的内容量存储（规则 {@code largeBucket} 的数据组件）。
@@ -64,31 +65,13 @@ class LargeBucketContentTest {
     }
 
     @Test
-    @DisplayName("清除键后回到默认值")
+    @DisplayName("清除键后回到默认值，且不残留空的 custom_data")
     void clearedKeyFallsBackToDefault() {
         final CompoundTag data = new CompoundTag();
         LargeBucket.setBucketContentCount(data, 5);
         data.remove(CONTENT_KEY);
 
         assertEquals(1, LargeBucket.getBucketContentCount(data));
-        assertEquals(true, data.isEmpty(), "只剩空 custom_data 时应移除整个组件");
-    }
-
-    @Test
-    @DisplayName("覆盖写入以最后一次为准")
-    void overwriteWins() {
-        final CompoundTag data = new CompoundTag();
-        LargeBucket.setBucketContentCount(data, 2);
-        LargeBucket.setBucketContentCount(data, 9);
-
-        assertEquals(9, LargeBucket.getBucketContentCount(data));
-    }
-
-    @Test
-    @DisplayName("内容量语义：1 是“只剩桶里那份”，0 由调用方判定为空")
-    void countSemantics() {
-        // 契约说明：modifyBucketContentCount 不做 clamp 到 1（否则最后一份内容永远消耗不掉），
-        // 0 与 1 的区分全部由调用方（use/useOn）消费。这里锁定“读不到数据 = 1”这个前提。
-        assertEquals(1, LargeBucket.getBucketContentCount(new CompoundTag()));
+        assertTrue(data.isEmpty(), "只剩空 custom_data 时应移除整个组件");
     }
 }

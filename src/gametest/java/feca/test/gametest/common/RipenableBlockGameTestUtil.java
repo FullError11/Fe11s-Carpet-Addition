@@ -7,6 +7,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
+/// 骨粉催熟类规则的共用 L2 断言：可催熟 + 长高一格、到顶不可催熟、规则关闭时不生效。
 public class RipenableBlockGameTestUtil {
     @FunctionalInterface
     public interface IsValidBonemealTarget {
@@ -19,16 +20,16 @@ public class RipenableBlockGameTestUtil {
 
     private final Block ground;
     private final Block block;
-    private final String ruleName;
+    private final RuleSwap.BooleanRule rule;
     private final int maxHeight;
     private final IsValidBonemealTarget isValidBonemealTarget;
     private final PerformBonemeal performBonemeal;
 
 
-    public RipenableBlockGameTestUtil(Block ground, Block block, String ruleName, int maxHeight, IsValidBonemealTarget isValidBonemealTarget, PerformBonemeal performBonemeal) {
+    public RipenableBlockGameTestUtil(Block ground, Block block, RuleSwap.BooleanRule rule, int maxHeight, IsValidBonemealTarget isValidBonemealTarget, PerformBonemeal performBonemeal) {
         this.ground = ground;
         this.block = block;
-        this.ruleName = ruleName;
+        this.rule = rule;
         this.maxHeight = maxHeight;
         this.isValidBonemealTarget = isValidBonemealTarget;
         this.performBonemeal = performBonemeal;
@@ -41,7 +42,7 @@ public class RipenableBlockGameTestUtil {
 
         final var headPos = helper.absolutePos(new BlockPos(0, 1, 0));
 
-        try (var ignored = GameTestRules.swap(ruleName, true)) {
+        try (var ignored = rule.apply(true)) {
             if (!isValidBonemealTarget.isValidBonemealTarget(level, headPos)) {
                 throw helper.assertionException("单格 " + block.getName().getString() + " 应可被催熟");
             }
@@ -51,7 +52,7 @@ public class RipenableBlockGameTestUtil {
         }
 
         // 规则关闭时不是有效催熟目标
-        try (var ignored = GameTestRules.swap(ruleName, false)) {
+        try (var ignored = rule.apply(false)) {
             if (isValidBonemealTarget.isValidBonemealTarget(level, headPos)) {
                 throw helper.assertionException("规则关闭时不应可催熟");
             }
@@ -68,7 +69,7 @@ public class RipenableBlockGameTestUtil {
         }
 
         final var topPos = helper.absolutePos(new BlockPos(0, maxHeight, 0));
-        try (var ignored = GameTestRules.swap(ruleName, true)) {
+        try (var ignored = rule.apply(true)) {
             if (isValidBonemealTarget.isValidBonemealTarget(level, topPos)) {
                 throw helper.assertionException("达到最大高度（" + maxHeight + " 格）时不应可催熟");
             }

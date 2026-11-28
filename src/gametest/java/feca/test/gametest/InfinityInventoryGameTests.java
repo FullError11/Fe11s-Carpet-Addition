@@ -11,7 +11,7 @@ import feca.network.payload.InfinityInventoryStorageDeltaPayload;
 import feca.network.payload.InfinityInventoryStoragePayload;
 import feca.network.payload.InfinityInventorySyncRequestPayload;
 import feca.rule.option.CommandPermissionOptions;
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import feca.util.ContainerItemStackAccessor;
 import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -126,7 +126,7 @@ public class InfinityInventoryGameTests {
     public void pickItemConsumesStorageAndQueuesDelta(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignored = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE)) {
+        try (var ignored = TestRules.infinityInventory(CommandPermissionOptions.TRUE)) {
             final InfinityInventoryStorage storage = InfinityInventory.getStorage(player);
             if (!storage.push(new ItemStack(Items.STONE, 16))) {
                 throw helper.assertionException("准备库存失败");
@@ -155,7 +155,7 @@ public class InfinityInventoryGameTests {
     public void pickItemDoesNothingWhenRuleOff(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignored = GameTestRules.swap("infinityInventory", CommandPermissionOptions.FALSE)) {
+        try (var ignored = TestRules.infinityInventory(CommandPermissionOptions.FALSE)) {
             final InfinityInventoryStorage storage = InfinityInventory.getStorage(player);
             storage.push(new ItemStack(Items.STONE, 16));
 
@@ -177,8 +177,8 @@ public class InfinityInventoryGameTests {
     public void pickUpToStorageStoresDropInsteadOfInventory(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             final InfinityInventoryStorage storage = InfinityInventory.getStorage(player);
 
             // 会话级开关默认关闭
@@ -222,24 +222,24 @@ public class InfinityInventoryGameTests {
         drop.setNoPickUpDelay();
 
         // 三条路径都应不接管：拾取规则关、无限库存规则关、玩家开关关
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", false)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(false)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
             if (CommandInfinityInventoryStorePicked.tryPickUpToStorage(player, drop, drop.getItem())) {
                 throw helper.assertionException("拾取规则关闭时不应接管");
             }
         }
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.FALSE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.FALSE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
             if (CommandInfinityInventoryStorePicked.tryPickUpToStorage(player, drop, drop.getItem())) {
                 throw helper.assertionException("无限库存规则关闭时不应接管");
             }
         }
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(false);
             if (CommandInfinityInventoryStorePicked.tryPickUpToStorage(player, drop, drop.getItem())) {
                 throw helper.assertionException("玩家开关关闭时不应接管");
@@ -260,8 +260,8 @@ public class InfinityInventoryGameTests {
     public void pickUpToStorageAcceptsPureContainerItems(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
 
             // 只装一种物品、且没装满（PURE）：可以无损拆包（每格同种物品，取出时会回填成同样的散堆），
@@ -300,8 +300,8 @@ public class InfinityInventoryGameTests {
     public void pickUpToStorageSkipsMixedContainerItems(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
 
             // 装了两种不同物品（不纯）：拆包会打散玩家的收纳结构，白名单拒绝
@@ -337,8 +337,8 @@ public class InfinityInventoryGameTests {
     public void pickUpToStorageSkipsFullMixedContainerItems(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
 
             // 装满但内容混杂（FULL）：满不代表无损，混合内容拆包后仍会打散结构，白名单拒绝
@@ -374,8 +374,8 @@ public class InfinityInventoryGameTests {
     public void pickUpToStorageRejectsUnstorableDrop(@NonNull GameTestHelper helper) {
         final ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
 
-        try (var ignoredRule = GameTestRules.swap("infinityInventory", CommandPermissionOptions.TRUE);
-             var ignoredPicked = GameTestRules.swap("commandInfinityInventoryStorePicked", true)) {
+        try (var ignoredRule = TestRules.infinityInventory(CommandPermissionOptions.TRUE);
+             var ignoredPicked = TestRules.COMMAND_INFINITY_INVENTORY_STORE_PICKED.apply(true)) {
             CommandInfinityInventoryStorePicked.pickUpToStorage(player).setEnabled(true);
 
             // 命名的物品不在白名单内：push 失败，不应接管

@@ -10,16 +10,14 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 组件测试: {@link UndyingEntityOptions}（规则 {@code undyingFakePlayer} 的伤害白名单选项）。
+ * 组件测试: {@link UndyingEntityOptions} 的伤害白名单语义。
  *
- * <p>默认值（{@code FALSE}）由 {@code RulesDeclarationTest} 统一锁定。</p>
+ * <p>这是规则 {@code undyingFakePlayer} / {@code undyingSnowGolem} 唯一的配置语义，
+ * 因此按「白名单内 / 白名单外」验证，而不是复述枚举常量表。</p>
  */
 class UndyingEntityOptionsTest {
     @BeforeAll
@@ -32,16 +30,6 @@ class UndyingEntityOptionsTest {
     @Contract(" -> new")
     private static @NonNull Holder<DamageType> unmatchedDamage() {
         return Holder.direct(new DamageType("feca_test", 0.0f));
-    }
-
-    @Test
-    @DisplayName("三种取值完整")
-    void options() {
-        assertEquals(Arrays.asList(
-                        UndyingEntityOptions.FALSE,
-                        UndyingEntityOptions.ONLY_VOID,
-                        UndyingEntityOptions.PLAYER),
-                Arrays.asList(UndyingEntityOptions.values()));
     }
 
     @Test

@@ -3,7 +3,7 @@ package feca.test.gametest;
 import feca.function.command.CommandObserverFreezeAreas;
 import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
 import feca.rule.option.CommandPermissionOptions;
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,7 +22,7 @@ public class ObserverFreezeAreasGameTests {
         final var dimension = level.dimension();
         final AABB area = new AABB(pos).inflate(1.0);
 
-        try (var ignored = GameTestRules.swap("commandObserverFreezeAreas", CommandPermissionOptions.TRUE)) {
+        try (var ignored = TestRules.commandObserverFreezeAreas(CommandPermissionOptions.TRUE)) {
             CommandObserverFreezeAreas.DIMENSION_MAP.getEntry(dimension).add(NameableAABB.unnamed(area));
 
             if (!CommandObserverFreezeAreas.shouldCancelSignal(level, pos)) {
@@ -46,7 +46,7 @@ public class ObserverFreezeAreasGameTests {
         final var pos = helper.absolutePos(new BlockPos(0, 0, 0));
         final var dimension = level.dimension();
 
-        try (var ignored = GameTestRules.swap("commandObserverFreezeAreas", CommandPermissionOptions.FALSE)) {
+        try (var ignored = TestRules.commandObserverFreezeAreas(CommandPermissionOptions.FALSE)) {
             CommandObserverFreezeAreas.DIMENSION_MAP.getEntry(dimension)
                     .add(NameableAABB.unnamed(new AABB(pos).inflate(1.0)));
 

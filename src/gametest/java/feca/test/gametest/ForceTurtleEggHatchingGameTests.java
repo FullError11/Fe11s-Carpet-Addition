@@ -1,6 +1,6 @@
 package feca.test.gametest;
 
-import feca.test.gametest.common.GameTestRules;
+import feca.test.gametest.common.TestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -21,7 +21,7 @@ public class ForceTurtleEggHatchingGameTests {
         final var player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_CARROT));
 
-        try (var ignored = GameTestRules.swap("forceTurtleEggHatching", true)) {
+        try (var ignored = TestRules.FORCE_TURTLE_EGG_HATCHING.apply(true)) {
             helper.useBlock(new BlockPos(0, 0, 0), player);
 
             helper.assertBlockNotPresent(Blocks.TURTLE_EGG, new BlockPos(0, 0, 0));

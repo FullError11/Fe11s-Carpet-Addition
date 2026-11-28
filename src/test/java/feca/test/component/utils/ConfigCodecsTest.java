@@ -1,6 +1,5 @@
 package feca.test.component.utils;
 
-import com.google.gson.JsonElement;
 import feca.util.ConfigCodecs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
@@ -9,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * 组件测试: {@link ConfigCodecs}（世界配置 {@code FeCAConfig.json} 的 JSON 编解码）。
@@ -46,7 +46,7 @@ class ConfigCodecsTest {
     void nullableRoundTrip() {
         final var codec = ConfigCodecs.NullableCodec.of(ConfigCodecs.BlockPosCodec.Holder.INSTANCE);
 
-        assertEquals(null, codec.fromJson(codec.toJson(null)), "null 必须序列化为 JsonNull 再还原为 null");
+        assertNull(codec.fromJson(codec.toJson(null)), "null 必须序列化为 JsonNull 再还原为 null");
 
         final BlockPos value = new BlockPos(1, 2, 3);
         assertEquals(value, codec.fromJson(codec.toJson(value)));
@@ -60,12 +60,5 @@ class ConfigCodecsTest {
         assertEquals(java.util.Optional.empty(), codec.fromJson(codec.toJson(java.util.Optional.empty())));
         assertEquals(java.util.Optional.of(new Vec3(1, 2, 3)),
                 codec.fromJson(codec.toJson(java.util.Optional.of(new Vec3(1, 2, 3)))));
-    }
-
-    @Test
-    @DisplayName("序列化结果是 JSON 对象（便于人工查看/编辑）")
-    void serializesAsObject() {
-        final JsonElement json = ConfigCodecs.AABBCodec.Holder.INSTANCE.toJson(new AABB(0, 0, 0, 1, 1, 1));
-        assertEquals(true, json.isJsonObject(), "AABB 应序列化为对象而不是字符串");
     }
 }

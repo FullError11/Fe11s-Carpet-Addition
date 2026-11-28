@@ -82,22 +82,15 @@ class FeCARecipeManagerTest {
     }
 
     @Test
-    void disableThenEnableTogglesState() {
-        var handle = FeCARecipeManager.register(uniqueId("toggle"), new FakeRecipe());
+    void disableAndEnableAreIdempotent() {
+        var handle = FeCARecipeManager.register(uniqueId("idempotent"), new FakeRecipe());
 
         handle.disable();
         assertFalse(handle.isEnabled());
 
-        handle.enable();
-        assertTrue(handle.isEnabled());
-    }
-
-    @Test
-    void disableAndEnableAreIdempotent() {
-        var handle = FeCARecipeManager.register(uniqueId("idempotent"), new FakeRecipe());
-
         assertDoesNotThrow(handle::enable, "重复启用无副作用");
         assertTrue(handle.isEnabled());
+        assertDoesNotThrow(handle::enable);
 
         handle.disable();
         assertDoesNotThrow(handle::disable, "重复禁用无副作用");

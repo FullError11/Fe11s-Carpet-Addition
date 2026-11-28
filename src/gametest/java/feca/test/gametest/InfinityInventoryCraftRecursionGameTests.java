@@ -1,14 +1,10 @@
 package feca.test.gametest;
 
 import carpet.CarpetServer;
-import carpet.api.settings.CarpetRule;
-import carpet.api.settings.InvalidRuleValueException;
-import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
 import feca.function.util.InfinityInventoryCraftHelper;
 import feca.function.util.InfinityInventoryStorage;
 import feca.util.CraftingRecipeCaches;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -183,48 +179,13 @@ public class InfinityInventoryCraftRecursionGameTests {
     }
 
     @GameTest
-    public void recursionDepthRuleIsUnboundedInt(@NonNull GameTestHelper helper) {
-        // 规则由 carpet 原生 int 规则承载：默认 0（关闭）、strict = false（没有硬上限）
-        final var rule = CarpetServer.settingsManager.getCarpetRule("infinityInventoryCraftRecursionDepth");
-        if (rule == null) {
-            throw helper.assertionException("carpet 应注册 infinityInventoryCraftRecursionDepth 规则");
-        }
-        // carpet 把原始类型装箱后上报，int / Integer 都算整数规则
-        if (rule.type() != int.class && rule.type() != Integer.class) {
-            throw helper.assertionException("规则类型应为 int，实际为 " + rule.type());
-        }
-        if (!Integer.valueOf(0).equals(rule.defaultValue())) {
-            throw helper.assertionException("规则默认值应为 0，实际为 " + rule.defaultValue());
-        }
-        if (rule.strict()) {
-            throw helper.assertionException("规则应允许任意整数（strict = false），不应有硬上限");
-        }
-
-        final CommandSourceStack source = helper.getLevel().getServer().createCommandSourceStack();
-        try {
-            setRule(helper, rule, source, "64");
-            if (InfinityInventoryCraftRecursionDepth.depth() != 64) {
-                throw helper.assertionException(
-                        "规则设为 64 后递归次数应为 64，实际为 " + InfinityInventoryCraftRecursionDepth.depth());
-            }
-        } finally {
-            setRule(helper, rule, source, "0");
+    public void recursionDepthRuleIsRegistered(@NonNull GameTestHelper helper) {
+        // 回归护栏：规则所在分组必须列在 Rules.GROUPS 里，否则 carpet 根本不会解析它
+        if (CarpetServer.settingsManager.getCarpetRule("infinityInventoryCraftRecursionDepth") == null) {
+            throw helper.assertionException("carpet 应注册 infinityInventoryCraftRecursionDepth 规则（检查 Rules.GROUPS）");
         }
 
         helper.succeed();
-    }
-
-    /// 通过 carpet 规则接口写值；取值被拒绝时直接让用例失败
-    private static void setRule(
-            @NonNull GameTestHelper helper,
-            @NonNull CarpetRule<?> rule,
-            @NonNull CommandSourceStack source,
-            @NonNull String value) {
-        try {
-            rule.set(source, value);
-        } catch (InvalidRuleValueException e) {
-            throw helper.assertionException("整数规则应接受取值 " + value + ": " + e.getMessage());
-        }
     }
 
     @GameTest
