@@ -138,6 +138,9 @@
     "carpet.rule.smeltableSlimeBlock.name": "可烧制黏液块",
     "carpet.rule.smeltableSlimeBlock.desc": "允许在熔炉内将黏液块烧制为蜂蜜块",
 
+    "carpet.rule.smeltableCoral.name": "烧死珊瑚",
+    "carpet.rule.smeltableCoral.desc": "允许在熔炉内将活珊瑚烧制为对应的死珊瑚",
+
     "feca.msg.common.enterCommand": "输入命令到聊天框",
     "feca.msg.common.pageNumberOutOfRange": "页码 %d 不存在，请输入 %d ~ %d 间的数字",
     "feca.msg.common.inventoryFull": "背包内无空间",

@@ -278,6 +278,10 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL, RECIPE})
         @RuleImplBy(SmeltableSlimeBlock.class)
         public static boolean smeltableSlimeBlock = false;
+
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(SmeltableCoral.class)
+        public static boolean smeltableCoral = false;
     }
 
     public static final class Command {

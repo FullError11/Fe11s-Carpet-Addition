@@ -137,6 +137,9 @@
     "carpet.rule.smeltableSlimeBlock.name": "Smeltable Slime Block",
     "carpet.rule.smeltableSlimeBlock.desc": "Allows smelting slime blocks into honey blocks in a furnace",
 
+    "carpet.rule.smeltableCoral.name": "Smeltable Coral",
+    "carpet.rule.smeltableCoral.desc": "Allows smelting live coral into the matching dead coral in a furnace",
+
     "feca.msg.common.enterCommand": "Type the command into the chat box",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",
     "feca.msg.common.inventoryFull": "No space in inventory",
