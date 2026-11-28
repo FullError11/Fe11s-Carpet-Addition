@@ -14,13 +14,11 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.storage.LevelResource;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -70,8 +68,7 @@ public class FeCA implements ModInitializer, CarpetExtension {
 		CarpetExtension.super.onServerLoaded(server);
 		Callback.SERVER_LOADED.call(f -> f.accept(server));
 
-		Path worldRoot = server.getWorldPath(LevelResource.ROOT);
-		CONFIG.setPathAndLoad(worldRoot.resolve("FeCAConfig.json").toString());
+		CONFIG.load(server);
 	}
 
 	@Override
@@ -80,7 +77,7 @@ public class FeCA implements ModInitializer, CarpetExtension {
 
 		Callback.SERVER_CLOSED.call(f -> f.accept(server));
 
-		CONFIG.saveAndRelease();
+		CONFIG.saveAndRelease(server);
 	}
 
 	@Override

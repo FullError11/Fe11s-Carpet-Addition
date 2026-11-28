@@ -2,6 +2,8 @@ package feca.util;
 
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 
@@ -92,11 +94,11 @@ public class ConfigManager {
     // 用于写出文件的 Gson (格式化输出)
     private static final Gson FILE_GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    private String path;
+    private final String relativePath;
     private final Map<String, ConfigEntry<?>> entries = new LinkedHashMap<>();
 
-    public ConfigManager(String path) {
-        this.path = path;
+    public ConfigManager(String relativePath) {
+        this.relativePath = relativePath;
     }
 
 
@@ -141,13 +143,14 @@ public class ConfigManager {
         register(name, setter, getter, releaser, ItemCodec.of(token.getType()));
     }
 
-
-    public synchronized void setPathAndLoad(String path) {
-        this.path = path;
-        load();
+    private @NonNull String path(@NonNull MinecraftServer server) {
+        Path worldRoot = server.getWorldPath(LevelResource.ROOT);
+        return worldRoot.resolve(this.relativePath).toString();
     }
 
-    public synchronized void load() {
+    public synchronized void load(MinecraftServer server) {
+        final var path = path(server);
+
         Path file = Paths.get(path);
         if (!Files.exists(file)) {
             return;
@@ -192,12 +195,13 @@ public class ConfigManager {
 
 
 
-    public synchronized void save() {
+    public synchronized void save(MinecraftServer server) {
         JsonObject root = new JsonObject();
         for (ConfigEntry<?> entry : snapshot()) {
             writeEntry(entry, root);
         }
 
+        final var path = path(server);
         Path file = Paths.get(path);
         try {
             Path parent = file.getParent();
@@ -212,8 +216,8 @@ public class ConfigManager {
         }
     }
 
-    public synchronized void saveAndRelease() {
-        save();
+    public synchronized void saveAndRelease(MinecraftServer server) {
+        save(server);
         entries.forEach((_, entry) -> {
             entry.releaser.release();
         });
