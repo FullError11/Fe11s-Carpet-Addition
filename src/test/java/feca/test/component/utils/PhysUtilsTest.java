@@ -1,7 +1,7 @@
 package feca.test.component.utils;
 
 import com.mojang.datafixers.util.Pair;
-import feca.utils.PhysUtils;
+import feca.util.PhysUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import org.junit.jupiter.api.DisplayName;

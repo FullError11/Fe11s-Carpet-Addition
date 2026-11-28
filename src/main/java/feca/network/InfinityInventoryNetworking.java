@@ -1,8 +1,8 @@
 package feca.network;
 
 import feca.function.InfinityInventory;
-import feca.function.utils.InfinityInventoryStorage;
-import feca.function.utils.InfinityInventoryStorage.ItemStorageMap;
+import feca.function.util.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage.ItemStorageMap;
 import feca.network.payload.InfinityInventoryStorageDeltaPayload;
 import feca.network.payload.InfinityInventoryStoragePayload;
 import feca.network.payload.InfinityInventorySyncRequestPayload;

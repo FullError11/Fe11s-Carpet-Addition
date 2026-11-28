@@ -1,9 +1,9 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
-import feca.utils.ContainerItemStackAccessor;
-import feca.utils.mixin.PickUpToStorageHolder;
+import feca.rule.util.RuleImpl;
+import feca.util.ContainerItemStackAccessor;
+import feca.util.mixin.PickUpToStorageHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.item.ItemEntity;

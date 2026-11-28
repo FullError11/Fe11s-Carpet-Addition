@@ -1,9 +1,9 @@
 package feca.test.component.utils;
 
-import feca.utils.ChatPaginator;
-import feca.utils.DimensionMap;
-import feca.utils.DimensionMapVersionedPrintableEntry;
-import feca.utils.Lazy;
+import feca.util.ChatPaginator;
+import feca.util.DimensionMap;
+import feca.util.DimensionMapVersionedPrintableEntry;
+import feca.util.Lazy;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;

@@ -2,7 +2,7 @@ package feca.function;
 
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.sounds.SoundEvents;

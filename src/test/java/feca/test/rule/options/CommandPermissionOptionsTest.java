@@ -1,6 +1,6 @@
 package feca.test.rule.options;
 
-import feca.rule.options.CommandPermissionOptions;
+import feca.rule.option.CommandPermissionOptions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

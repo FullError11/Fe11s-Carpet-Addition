@@ -1,7 +1,7 @@
 package feca.test.component.utils;
 
 import com.google.gson.JsonElement;
-import feca.utils.ConfigCodecs;
+import feca.util.ConfigCodecs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

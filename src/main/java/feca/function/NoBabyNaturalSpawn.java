@@ -1,7 +1,7 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 

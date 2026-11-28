@@ -1,6 +1,6 @@
 package feca.test.component.utils;
 
-import feca.utils.ColorCollectionUtils;
+import feca.util.ColorCollectionUtils;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.ColorCollection;
 import org.junit.jupiter.api.DisplayName;

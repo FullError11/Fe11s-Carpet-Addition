@@ -1,8 +1,8 @@
 package feca.function;
 
-import feca.function.utils.RipenableBlockHelper;
+import feca.function.util.RipenableBlockHelper;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelReader;

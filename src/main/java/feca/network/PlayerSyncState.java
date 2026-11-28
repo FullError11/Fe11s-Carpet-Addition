@@ -1,8 +1,8 @@
 package feca.network;
 
-import feca.function.utils.InfinityInventoryStorage.ItemStorageData;
-import feca.function.utils.InfinityInventoryStorage.ItemStorageMap;
-import feca.function.utils.InfinityInventoryStorage.ItemTemplate;
+import feca.function.util.InfinityInventoryStorage.ItemStorageData;
+import feca.function.util.InfinityInventoryStorage.ItemStorageMap;
+import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Map;

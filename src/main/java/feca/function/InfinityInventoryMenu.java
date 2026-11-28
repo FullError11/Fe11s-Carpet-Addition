@@ -1,14 +1,14 @@
 package feca.function;
 
 import feca.FeCA;
-import feca.function.utils.InfinityInventoryCraftHelper;
-import feca.function.utils.InfinityInventoryStorage;
-import feca.function.utils.InfinityInventoryStorage.ItemTemplate;
-import feca.rule.utils.RuleImpl;
-import feca.utils.CraftingRecipeCaches;
-import feca.utils.PlayerInventoryHelper;
-import feca.utils.ContainerItemStackAccessor;
-import feca.utils.ShulkerBoxPacker;
+import feca.function.util.InfinityInventoryCraftHelper;
+import feca.function.util.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage.ItemTemplate;
+import feca.rule.util.RuleImpl;
+import feca.util.CraftingRecipeCaches;
+import feca.util.PlayerInventoryHelper;
+import feca.util.ContainerItemStackAccessor;
+import feca.util.ShulkerBoxPacker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;

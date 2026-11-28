@@ -1,8 +1,8 @@
 package feca.test.component.utils;
 
 import com.google.gson.JsonElement;
-import feca.utils.ConfigManager;
-import feca.utils.DimensionMap;
+import feca.util.ConfigManager;
+import feca.util.DimensionMap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;

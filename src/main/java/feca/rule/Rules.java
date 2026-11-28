@@ -3,11 +3,11 @@ package feca.rule;
 import carpet.api.settings.Rule;
 import carpet.api.settings.Validators;
 import feca.function.*;
-import feca.rule.options.*;
-import feca.rule.utils.RuleImpl;
-import feca.rule.utils.RuleImplBy;
-import feca.rule.validators.*;
-import feca.utils.ClassForceLoader;
+import feca.rule.option.*;
+import feca.rule.util.RuleImpl;
+import feca.rule.util.RuleImplBy;
+import feca.rule.validator.*;
+import feca.util.ClassForceLoader;
 
 import java.lang.reflect.Modifier;
 

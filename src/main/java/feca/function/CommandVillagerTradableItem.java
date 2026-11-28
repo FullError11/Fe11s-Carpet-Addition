@@ -1,8 +1,8 @@
 package feca.function;
 
 import feca.command.VillagerTradableItem;
-import feca.rule.utils.RuleImpl;
-import feca.utils.ClassForceLoader;
+import feca.rule.util.RuleImpl;
+import feca.util.ClassForceLoader;
 
 public class CommandVillagerTradableItem implements RuleImpl {
     static {

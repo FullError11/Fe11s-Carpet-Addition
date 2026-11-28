@@ -1,7 +1,7 @@
 package feca.test.component.network;
 
-import feca.function.utils.InfinityInventoryStorage.ItemStorageData;
-import feca.function.utils.InfinityInventoryStorage.ItemTemplate;
+import feca.function.util.InfinityInventoryStorage.ItemStorageData;
+import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.network.PlayerSyncState;
 import feca.test.support.GameBootstrap;
 import net.minecraft.world.item.Items;

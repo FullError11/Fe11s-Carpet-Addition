@@ -2,7 +2,7 @@ package feca.test.component.utils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import feca.function.utils.InfinityInventoryItemSequence;
+import feca.function.util.InfinityInventoryItemSequence;
 import feca.test.support.GameBootstrap;
 import net.minecraft.world.item.Items;
 import org.junit.jupiter.api.BeforeAll;

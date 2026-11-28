@@ -1,6 +1,6 @@
 package feca.test.rule.options;
 
-import feca.rule.options.UndyingEntityOptions;
+import feca.rule.option.UndyingEntityOptions;
 import feca.test.support.GameBootstrap;
 import net.minecraft.core.Holder;
 import net.minecraft.world.damagesource.DamageType;

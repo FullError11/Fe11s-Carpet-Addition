@@ -3,7 +3,7 @@ package feca.function;
 import feca.recipe.RecipeHandle;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
 

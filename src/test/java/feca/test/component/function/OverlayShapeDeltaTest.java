@@ -1,6 +1,6 @@
 package feca.test.component.function;
 
-import feca.function.utils.ObserverFreezeAreasOverlay;
+import feca.function.util.ObserverFreezeAreasOverlay;
 import net.minecraft.world.phys.AABB;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

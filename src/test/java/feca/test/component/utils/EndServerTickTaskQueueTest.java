@@ -1,6 +1,6 @@
 package feca.test.component.utils;
 
-import feca.utils.EndServerTickTaskQueue;
+import feca.util.EndServerTickTaskQueue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

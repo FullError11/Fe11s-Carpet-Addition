@@ -8,16 +8,16 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.datafixers.util.Pair;
 import feca.FeCA;
-import feca.command.arguments.*;
-import feca.command.utils.PlayerExecutor;
+import feca.command.argument.*;
+import feca.command.util.PlayerExecutor;
 import feca.function.CommandObserverFreezeAreas;
 import feca.function.CommandObserverFreezeAreas.NameableAABB;
-import feca.function.utils.ObserverFreezeAreasOverlay;
+import feca.function.util.ObserverFreezeAreasOverlay;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.utils.ChatPaginator;
-import feca.utils.PhysUtils;
-import feca.utils.PlayerUtils;
+import feca.util.ChatPaginator;
+import feca.util.PhysUtils;
+import feca.util.PlayerUtils;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -39,7 +39,7 @@ import java.util.function.Function;
 import java.util.function.IntFunction;
 
 import static feca.function.CommandObserverFreezeAreas.DIMENSION_MAP;
-import static feca.command.utils.CommandResult.*;
+import static feca.command.util.CommandResult.*;
 
 public class ObserverFreezeAreas {
     static {

@@ -3,8 +3,8 @@ package feca.function;
 import carpet.patches.EntityPlayerMPFake;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.options.UndyingEntityOptions;
-import feca.rule.utils.RuleImpl;
+import feca.rule.option.UndyingEntityOptions;
+import feca.rule.util.RuleImpl;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 
 public class UndyingFakePlayer implements RuleImpl {

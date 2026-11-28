@@ -1,7 +1,7 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 
 public class ImpactResistantPot implements RuleImpl {
     public static boolean isEnabled() {

@@ -1,7 +1,7 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 
 /// 规则 `infinityInventoryCraftRecursionDepth` 的实现类：
 /// 无限库存菜单合成按钮 / 潜影盒槽的递归合成深度（= 允许递归合成中间产物的次数）。

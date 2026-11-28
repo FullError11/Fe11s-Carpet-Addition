@@ -1,8 +1,8 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.options.PotBreakingDropModeOptions;
-import feca.rule.utils.RuleImpl;
+import feca.rule.option.PotBreakingDropModeOptions;
+import feca.rule.util.RuleImpl;
 import net.minecraft.world.level.block.DecoratedPotBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;

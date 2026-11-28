@@ -1,7 +1,7 @@
 package feca.network.payload;
 
 import feca.FeCA;
-import feca.function.utils.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;

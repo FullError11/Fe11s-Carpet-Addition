@@ -3,7 +3,7 @@ package feca.command;
 import carpet.utils.CommandHelper;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import feca.command.arguments.*;
+import feca.command.argument.*;
 import feca.mixin.accessor.VillagerAccessor;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
@@ -21,7 +21,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import static feca.command.VillagerTradableItem.Arguments.*;
-import static feca.command.utils.CommandResult.*;
+import static feca.command.util.CommandResult.*;
 
 public class VillagerTradableItem {
     private static final int DEFAULT_MAX_ITERATIONS = 500;

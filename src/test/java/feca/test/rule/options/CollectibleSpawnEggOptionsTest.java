@@ -1,6 +1,6 @@
 package feca.test.rule.options;
 
-import feca.rule.options.CollectibleSpawnEggOptions;
+import feca.rule.option.CollectibleSpawnEggOptions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

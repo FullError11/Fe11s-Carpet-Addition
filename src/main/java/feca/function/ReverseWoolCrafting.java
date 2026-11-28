@@ -6,7 +6,7 @@ import feca.recipe.RecipeHandle;
 import feca.recipe.builder.ShapedRecipeBuilder;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;

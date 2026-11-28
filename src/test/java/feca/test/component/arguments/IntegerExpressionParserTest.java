@@ -1,7 +1,7 @@
 package feca.test.component.arguments;
 
-import feca.command.arguments.custom.IntegerExpressionParser;
-import feca.command.arguments.custom.IntegerExpressionResult;
+import feca.command.argument.custom.IntegerExpressionParser;
+import feca.command.argument.custom.IntegerExpressionResult;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

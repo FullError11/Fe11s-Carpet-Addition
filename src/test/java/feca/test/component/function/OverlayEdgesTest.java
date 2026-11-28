@@ -1,6 +1,6 @@
 package feca.test.component.function;
 
-import feca.function.utils.ObserverFreezeAreasOverlay;
+import feca.function.util.ObserverFreezeAreasOverlay;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

@@ -1,6 +1,6 @@
 package feca.test.component.utils;
 
-import feca.utils.CompareUtils;
+import feca.util.CompareUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

@@ -1,6 +1,6 @@
 package feca.test.component.utils;
 
-import feca.utils.ConfigManager;
+import feca.util.ConfigManager;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

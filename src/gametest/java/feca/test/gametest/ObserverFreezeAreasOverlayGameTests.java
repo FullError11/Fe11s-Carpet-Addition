@@ -2,7 +2,7 @@ package feca.test.gametest;
 
 import feca.function.CommandObserverFreezeAreas;
 import feca.function.CommandObserverFreezeAreas.NameableAABB;
-import feca.rule.options.CommandPermissionOptions;
+import feca.rule.option.CommandPermissionOptions;
 import feca.test.gametest.common.GameTestRules;
 import ml.mypals.ryansserverrenderingkit.shape.Shape;
 import ml.mypals.ryansserverrenderingkit.shapeManagers.ShapeManagers;

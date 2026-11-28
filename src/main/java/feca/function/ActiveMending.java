@@ -2,8 +2,8 @@ package feca.function;
 
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.options.ActiveMendingOptions;
-import feca.rule.utils.RuleImpl;
+import feca.rule.option.ActiveMendingOptions;
+import feca.rule.util.RuleImpl;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;

@@ -2,9 +2,9 @@ package feca.function;
 
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.options.CollectibleSpawnEggOptions;
-import feca.rule.utils.RuleImpl;
-import feca.utils.EnchantmentHelper;
+import feca.rule.option.CollectibleSpawnEggOptions;
+import feca.rule.util.RuleImpl;
+import feca.util.EnchantmentHelper;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;

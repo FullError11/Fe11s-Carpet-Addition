@@ -8,9 +8,9 @@ import feca.registry.OnInitializeCallbackRegistry;
 import feca.registry.OnReloadCallbackRegistry;
 import feca.registry.OnServerLoadedCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.utils.RuleTranslator;
-import feca.utils.ConfigManager;
-import feca.utils.EndServerTickTaskQueue;
+import feca.rule.util.RuleTranslator;
+import feca.util.ConfigManager;
+import feca.util.EndServerTickTaskQueue;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;

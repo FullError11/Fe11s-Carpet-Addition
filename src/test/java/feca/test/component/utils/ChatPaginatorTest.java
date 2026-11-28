@@ -1,6 +1,6 @@
 package feca.test.component.utils;
 
-import feca.utils.ChatPaginator;
+import feca.util.ChatPaginator;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.DisplayName;

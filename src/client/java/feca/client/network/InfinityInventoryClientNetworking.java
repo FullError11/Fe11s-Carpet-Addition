@@ -1,6 +1,6 @@
 package feca.client.network;
 
-import feca.function.utils.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage;
 import feca.network.SyncRevisionTracker;
 import feca.network.payload.InfinityInventoryStorageDeltaPayload;
 import feca.network.payload.InfinityInventoryStoragePayload;

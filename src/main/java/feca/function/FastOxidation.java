@@ -7,7 +7,7 @@ import feca.recipe.builder.Remainder;
 import feca.recipe.builder.ShapelessRecipeBuilder;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;

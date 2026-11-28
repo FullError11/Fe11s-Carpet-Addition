@@ -1,7 +1,7 @@
 package feca.mixin;
 
 import feca.function.CommandObserverFreezeAreas;
-import feca.utils.mixin.FreezeStats;
+import feca.util.mixin.FreezeStats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jspecify.annotations.NonNull;

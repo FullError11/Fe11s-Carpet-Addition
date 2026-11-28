@@ -1,9 +1,9 @@
 package feca.test.component.function;
 
-import feca.function.utils.InfinityInventoryStorage;
-import feca.function.utils.InfinityInventoryStorage.ItemStorageData;
-import feca.function.utils.InfinityInventoryStorage.ItemStorageMap;
-import feca.function.utils.InfinityInventoryStorage.ItemTemplate;
+import feca.function.util.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage.ItemStorageData;
+import feca.function.util.InfinityInventoryStorage.ItemStorageMap;
+import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.test.support.GameBootstrap;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;

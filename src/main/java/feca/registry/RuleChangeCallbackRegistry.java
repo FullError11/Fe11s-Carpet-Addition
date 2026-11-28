@@ -2,7 +2,7 @@ package feca.registry;
 
 import carpet.CarpetServer;
 import carpet.api.settings.CarpetRule;
-import feca.rule.utils.RuleImpl;
+import feca.rule.util.RuleImpl;
 import net.minecraft.commands.CommandSourceStack;
 import org.jspecify.annotations.NonNull;
 

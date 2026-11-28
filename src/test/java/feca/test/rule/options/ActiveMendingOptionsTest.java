@@ -1,6 +1,6 @@
 package feca.test.rule.options;
 
-import feca.rule.options.ActiveMendingOptions;
+import feca.rule.option.ActiveMendingOptions;
 import net.minecraft.world.entity.EquipmentSlot;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.DisplayName;

@@ -1,6 +1,6 @@
 package feca.recipe;
 
-import feca.utils.ColorCollectionUtils;
+import feca.util.ColorCollectionUtils;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.ColorCollection;

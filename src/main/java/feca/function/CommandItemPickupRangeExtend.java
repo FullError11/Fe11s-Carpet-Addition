@@ -1,8 +1,8 @@
 package feca.function;
 
 import feca.rule.Rules;
-import feca.rule.options.CommandPermissionOptions;
-import feca.rule.utils.RuleImpl;
+import feca.rule.option.CommandPermissionOptions;
+import feca.rule.util.RuleImpl;
 
 public class CommandItemPickupRangeExtend implements RuleImpl {
     public static boolean isEnabled() {

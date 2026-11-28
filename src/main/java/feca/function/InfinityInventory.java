@@ -1,14 +1,14 @@
 package feca.function;
 
 import feca.FeCA;
-import feca.function.utils.InfinityInventoryStorage;
+import feca.function.util.InfinityInventoryStorage;
 import feca.network.InfinityInventoryNetworking;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.rule.Rules;
-import feca.rule.options.CommandPermissionOptions;
-import feca.rule.utils.RuleImpl;
-import feca.utils.ClassForceLoader;
-import feca.utils.ContainerItemStackAccessor;
+import feca.rule.option.CommandPermissionOptions;
+import feca.rule.util.RuleImpl;
+import feca.util.ClassForceLoader;
+import feca.util.ContainerItemStackAccessor;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.ChatFormatting;

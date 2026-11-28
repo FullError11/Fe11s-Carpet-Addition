@@ -24,7 +24,7 @@ FeCA 为了处理 java 的类懒初始化问题，设计了 `RuleImpl` 机制：
 对于规则实现类，还有如下约定：
 
 - 位于 [function](../../src/main/java/feca/function) 包下
-- 实现了接口 [RuleImpl](../../src/main/java/feca/rule/utils/RuleImpl.java) (这只是一个契约接口，无实际内容)
+- 实现了接口 [RuleImpl](../../src/main/java/feca/rule/util/RuleImpl.java) (这只是一个契约接口，无实际内容)
 
 对于规则实现类，会在模组初始化时被强制加载，所以它的 static 字段被保证初始化。
 
@@ -63,12 +63,12 @@ FeCA 不鼓励社区常用的 `{MOD_ID}${FUNCTION_NAME}` 命名:
 
 所以，除非必须(鸭子类型接口等)，不要使用此类命名。
 
-## Utils 类
+## Util 类
 
-FeCA 有多个 utils 包，其分类遵循以下规则：
+FeCA 有多个 util 包，其分类遵循以下规则：
 
-- 对于可能被复用的工具类，存放在 [根utils包](../../src/main/java/feca/utils) 内。
-- 对于不会被跨包复用的工具类，存放在**使用它的包的utils子包**下，如 [command-utils](../../src/main/java/feca/command/utils) 和 [function-utils](../../src/main/java/feca/function/utils)。
+- 对于可能被复用的工具类，存放在 [根util包](../../src/main/java/feca/util) 内。
+- 对于不会被跨包复用的工具类，存放在**使用它的包的util子包**下，如 [command-util](../../src/main/java/feca/command/util) 和 [function-util](../../src/main/java/feca/function/util)。
 
 ## git
 

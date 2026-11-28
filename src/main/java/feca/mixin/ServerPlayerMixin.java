@@ -1,7 +1,7 @@
 package feca.mixin;
 
-import feca.utils.mixin.PickUpToStorageHolder;
-import feca.utils.mixin.PickupRangeHolder;
+import feca.util.mixin.PickUpToStorageHolder;
+import feca.util.mixin.PickupRangeHolder;
 import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;

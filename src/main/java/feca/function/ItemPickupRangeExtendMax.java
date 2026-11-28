@@ -2,10 +2,10 @@ package feca.function;
 
 import feca.command.ItemPickupRangeExtend;
 import feca.rule.Rules;
-import feca.rule.utils.RuleImpl;
-import feca.rule.validators.PickupRangeExtendMaxValidator;
-import feca.utils.ClassForceLoader;
-import feca.utils.mixin.PickupRangeHolder;
+import feca.rule.util.RuleImpl;
+import feca.rule.validator.PickupRangeExtendMaxValidator;
+import feca.util.ClassForceLoader;
+import feca.util.mixin.PickupRangeHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;

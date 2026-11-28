@@ -1,8 +1,8 @@
 package feca.function;
 
 import feca.command.Home;
-import feca.rule.utils.RuleImpl;
-import feca.utils.ClassForceLoader;
+import feca.rule.util.RuleImpl;
+import feca.util.ClassForceLoader;
 
 public class CommandHome implements RuleImpl {
     static {
