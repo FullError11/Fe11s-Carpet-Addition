@@ -3,10 +3,13 @@ package feca.command;
 import carpet.utils.CommandHelper;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import feca.command.argument.*;
+import feca.command.argument.EnchantmentArgument;
+import feca.command.argument.EntityArgument;
+import feca.command.argument.IntegerArgument;
+import feca.command.argument.ItemArgument;
+import feca.function.command.CommandVillagerTradableItem;
 import feca.mixin.accessor.VillagerAccessor;
 import feca.registry.OnInitializeCallbackRegistry;
-import feca.rule.Rules;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -21,7 +24,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import static feca.command.VillagerTradableItem.Arguments.*;
-import static feca.command.util.CommandResult.*;
+import static feca.command.util.CommandResult.FAILURE;
+import static feca.command.util.CommandResult.SUCCESS;
 
 public class VillagerTradableItem {
     private static final int DEFAULT_MAX_ITERATIONS = 500;
@@ -30,7 +34,7 @@ public class VillagerTradableItem {
         OnInitializeCallbackRegistry.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> {
                 dispatcher.register(Commands.literal("villagerTradableItem")
-                        .requires(stack -> CommandHelper.canUseCommand(stack, Rules.commandVillagerTradableItem))
+                        .requires(stack -> CommandHelper.canUseCommand(stack, CommandVillagerTradableItem.getOption()))
                         .then(VILLAGER.require()
                                 .then(Commands.literal("item")
                                         .then(ITEM.require(buildContext)

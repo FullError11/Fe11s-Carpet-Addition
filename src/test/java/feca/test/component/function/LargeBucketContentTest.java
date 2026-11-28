@@ -1,6 +1,6 @@
 package feca.test.component.function;
 
-import feca.function.LargeBucket;
+import feca.function.fn.LargeBucket;
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -3,7 +3,7 @@ package feca.test.gametest;
 import carpet.CarpetServer;
 import carpet.api.settings.CarpetRule;
 import carpet.api.settings.InvalidRuleValueException;
-import feca.function.InfinityInventoryCraftRecursionDepth;
+import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
 import feca.function.util.InfinityInventoryCraftHelper;
 import feca.function.util.InfinityInventoryStorage;
 import feca.util.CraftingRecipeCaches;

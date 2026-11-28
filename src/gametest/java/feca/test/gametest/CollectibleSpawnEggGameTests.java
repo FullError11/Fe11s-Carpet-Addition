@@ -1,6 +1,6 @@
 package feca.test.gametest;
 
-import feca.function.CollectibleSpawnEgg;
+import feca.function.fn.CollectibleSpawnEgg;
 import feca.rule.option.CollectibleSpawnEggOptions;
 import feca.test.gametest.common.GameTestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;

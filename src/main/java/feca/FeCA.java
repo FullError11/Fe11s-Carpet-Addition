@@ -45,7 +45,7 @@ public class FeCA implements ModInitializer, CarpetExtension {
 		// Rules.initializeImplClasses 应该最早初始化
 		// 因为规则的 impl类 初始化时会在 static 块注册回调
 		// 这些回调一般可能在 onInitialize 执行，所以必须尽早注册 (在执行前)
-		Rules.initializeImplClasses();
+		Rules.initialize();
 
 		CarpetServer.manageExtension(this);
 
@@ -94,7 +94,7 @@ public class FeCA implements ModInitializer, CarpetExtension {
 	@Override
 	public void onGameStarted() {
 		CarpetExtension.super.onGameStarted();
-		CarpetServer.settingsManager.parseSettingsClass(Rules.class);
+		Rules.parse();
 	}
 
 	/* ==================== debug ==================== */

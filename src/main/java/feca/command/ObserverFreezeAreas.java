@@ -10,11 +10,10 @@ import com.mojang.datafixers.util.Pair;
 import feca.FeCA;
 import feca.command.argument.*;
 import feca.command.util.PlayerExecutor;
-import feca.function.CommandObserverFreezeAreas;
-import feca.function.CommandObserverFreezeAreas.NameableAABB;
+import feca.function.command.CommandObserverFreezeAreas;
+import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
 import feca.function.util.ObserverFreezeAreasOverlay;
 import feca.registry.OnInitializeCallbackRegistry;
-import feca.rule.Rules;
 import feca.util.ChatPaginator;
 import feca.util.PhysUtils;
 import feca.util.PlayerUtils;
@@ -38,7 +37,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
-import static feca.function.CommandObserverFreezeAreas.DIMENSION_MAP;
+import static feca.function.command.CommandObserverFreezeAreas.DIMENSION_MAP;
 import static feca.command.util.CommandResult.*;
 
 public class ObserverFreezeAreas {
@@ -46,7 +45,7 @@ public class ObserverFreezeAreas {
         OnInitializeCallbackRegistry.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("observerFreezeAreas")
-                        .requires(ctx -> CommandHelper.canUseCommand(ctx, Rules.commandObserverFreezeAreas))
+                        .requires(ctx -> CommandHelper.canUseCommand(ctx, CommandObserverFreezeAreas.getOption()))
                         .then(SubCommands.add())
                         .then(SubCommands.remove())
                         .then(SubCommands.list())

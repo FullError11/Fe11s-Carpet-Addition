@@ -1,6 +1,6 @@
 package feca.test.recipe;
 
-import feca.function.ReverseWoolCrafting;
+import feca.function.recipe.ReverseWoolCrafting;
 import feca.recipe.FeCARecipeManager;
 import feca.recipe.RecipeHandle;
 import feca.util.ClassForceLoader;

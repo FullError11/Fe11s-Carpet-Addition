@@ -17,16 +17,15 @@ import feca.command.argument.IntegerExpressionArgument;
 import feca.command.argument.ItemArgument;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
-import feca.function.CommandInfinityInventoryStorePicked;
-import feca.function.CommandInfinityInventorySync;
-import feca.function.InfinityInventoryMenu;
+import feca.function.infinityInventory.CommandInfinityInventoryStorePicked;
+import feca.function.infinityInventory.CommandInfinityInventorySync;
+import feca.function.infinityInventory.InfinityInventoryMenu;
 import feca.function.util.InfinityInventoryStorage;
 import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.network.InfinityInventoryNetworking;
 import feca.util.ContainerHelper;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.registry.RuleChangeCallbackRegistry;
-import feca.rule.Rules;
 import feca.rule.option.CommandPermissionOptions;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
@@ -54,14 +53,14 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-import static feca.function.InfinityInventory.getStorage;
+import static feca.function.infinityInventory.InfinityInventory.getStorage;
 
 public class InfinityInventory {
     static {
         OnInitializeCallbackRegistry.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> {
                 dispatcher.register(Commands.literal("infinityInventory")
-                        .requires(stack -> CommandHelper.canUseCommand(stack, Rules.infinityInventory))
+                        .requires(stack -> CommandHelper.canUseCommand(stack, feca.function.infinityInventory.InfinityInventory.getOption()))
                         .then(SubCommands.store(buildContext))
                         .then(SubCommands.storePointingContainer(buildContext))
                         .then(SubCommands.take(buildContext))
@@ -70,7 +69,7 @@ public class InfinityInventory {
                         .then(SubCommands.variants(buildContext))
                         .then(SubCommands.sync())
                         .then(Commands.literal("menu")
-                                .requires(_ -> Rules.infinityInventoryMenu)
+                                .requires(_ -> InfinityInventoryMenu.isEnabled())
                                 .executes(PlayerExecutor.requireExecByPlayer((_, player) -> {
                                     InfinityInventoryMenu.open(player);
                                     return CommandResult.SUCCESS;
@@ -83,7 +82,7 @@ public class InfinityInventory {
 
         // 规则变化后重发命令树：命令是否可见由 .requires 决定，
         // 而客户端命令树只在登录时下发，运行中修改规则需要主动刷新（否则命令会显示为红色不可用）
-        RuleChangeCallbackRegistry.registerFor(feca.function.InfinityInventory.class,
+        RuleChangeCallbackRegistry.registerFor(feca.function.infinityInventory.InfinityInventory.class,
                 (source, _, _, _) -> resendCommands(source), CommandPermissionOptions.class);
         RuleChangeCallbackRegistry.registerFor(InfinityInventoryMenu.class,
                 (source, _, _, _) -> resendCommands(source), Boolean.class);

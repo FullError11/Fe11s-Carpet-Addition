@@ -3,7 +3,7 @@ package feca.function.util;
 import com.google.gson.reflect.TypeToken;
 import carpet.CarpetServer;
 import feca.FeCA;
-import feca.function.CommandObserverFreezeAreas;
+import feca.function.command.CommandObserverFreezeAreas;
 import feca.registry.OnInitializeCallbackRegistry;
 import feca.util.ConfigManager;
 import ml.mypals.ryansserverrenderingkit.builders.shapeBuilders.ShapeGenerator;

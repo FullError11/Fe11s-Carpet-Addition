@@ -6,9 +6,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import feca.command.argument.FloatArgument;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
-import feca.function.ItemPickupRangeExtendMax;
+import feca.function.fn.CommandItemPickupRangeExtend;
+import feca.function.fn.ItemPickupRangeExtendMax;
 import feca.registry.OnInitializeCallbackRegistry;
-import feca.rule.Rules;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -22,7 +22,7 @@ public class ItemPickupRangeExtend {
         OnInitializeCallbackRegistry.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("itemPickupRangeExtend")
-                        .requires(stack -> CommandHelper.canUseCommand(stack, Rules.commandItemPickupRangeExtend))
+                        .requires(stack -> CommandHelper.canUseCommand(stack, CommandItemPickupRangeExtend.getOption()))
                         .then(Commands.literal("query")
                                 .executes(ItemPickupRangeExtend::query)
                         )

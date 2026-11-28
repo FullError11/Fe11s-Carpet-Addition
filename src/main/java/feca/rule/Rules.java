@@ -1,8 +1,20 @@
 package feca.rule;
 
+import carpet.CarpetServer;
 import carpet.api.settings.Rule;
 import carpet.api.settings.Validators;
-import feca.function.*;
+import feca.function.block.*;
+import feca.function.command.CommandHome;
+import feca.function.command.CommandObserverFreezeAreas;
+import feca.function.command.CommandVillagerTradableItem;
+import feca.function.entity.*;
+import feca.function.fn.*;
+import feca.function.infinityInventory.CommandInfinityInventoryStorePicked;
+import feca.function.infinityInventory.CommandInfinityInventorySync;
+import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
+import feca.function.infinityInventory.InfinityInventoryMenu;
+import feca.function.recipe.*;
+import feca.function.world.NoThunder;
 import feca.rule.option.*;
 import feca.rule.util.RuleImpl;
 import feca.rule.util.RuleImplBy;
@@ -10,8 +22,10 @@ import feca.rule.validator.*;
 import feca.util.ClassForceLoader;
 
 import java.lang.reflect.Modifier;
+import java.util.List;
 
 import static carpet.api.settings.RuleCategory.*;
+import static feca.rule.Rules.Category.*;
 import static feca.FeCA.LOGGER;
 
 /**
@@ -31,216 +45,247 @@ public final class Rules {
     private Rules() {}
 
     /// @apiNote 必须在模组入口点调用 (否则可能因为ClassLoader错误导致问题)
-    public static void initializeImplClasses() {
-        for (var field : Rules.class.getDeclaredFields()) {
-            if (!Modifier.isStatic(field.getModifiers())) continue;
+    public static void initialize() {
+        GROUPS.forEach(group -> {
+            for (var field : group.getDeclaredFields()) {
+                if (!Modifier.isStatic(field.getModifiers())) continue;
 
-            var impl = field.getAnnotation(RuleImplBy.class);
-            if (impl != null) {
-                var implClass = impl.value();
+                var impl = field.getAnnotation(RuleImplBy.class);
+                if (impl != null) {
+                    var implClass = impl.value();
 
-                if (!RuleImpl.getRuleName(implClass).equals(field.getName())) {
-                    LOGGER.error("Invalid impl class {} for rule {}", implClass, field.getName());
-                    throw new IllegalArgumentException("Invalid impl class: " + implClass);
+                    if (!RuleImpl.getRuleName(implClass).equals(field.getName())) {
+                        LOGGER.error("Invalid impl class {} for rule {}", implClass, field.getName());
+                        throw new IllegalArgumentException("Invalid impl class: " + implClass);
+                    }
+
+                    ClassForceLoader.load(implClass);
+                    LOGGER.info("Load rule impl class {} -> {}", field.getName(), implClass.getName());
                 }
-
-                ClassForceLoader.load(implClass);
-                LOGGER.info("Load rule impl class {} -> {}", field.getName(), implClass.getName());
             }
-        }
+        });
     }
 
-    private static final String FECA = "FeCA";
-    private static final String RECIPE = "recipe";
+    public static void parse() {
+        GROUPS.forEach(CarpetServer.settingsManager::parseSettingsClass);
+    }
 
-    /* ==================== 环境与天气 ==================== */
+    interface Category {
+        String FECA = "FeCA";
+        String RECIPE = "recipe";
+    }
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(NoThunder.class)
-    public static boolean noThunder = false;
+    private static final List<Class<?>> GROUPS = List.of(
+            World.class,    Entity.class,   Block.class,
+            Fn.class,       Recipe.class,   Command.class,
+            InfinityInventory.class
+    );
 
-    /* ==================== 生物行为 ==================== */
+    public static final class World {
+        private World() {}
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(CollectibleSpawnEgg.class)
-    public static CollectibleSpawnEggOptions collectibleSpawnEgg = CollectibleSpawnEggOptions.FALSE;
+        /* ==================== 天气 ==================== */
 
-    /* ==================== 生物行为 # 生物生成 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(NoThunder.class)
+        public static boolean noThunder = false;
+    }
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(NoBabyNaturalSpawn.class)
-    public static boolean noBabyNaturalSpawn = false;
+    public static final class Entity {
+        private Entity() {}
 
-    /* ==================== 生物行为 # 凋灵 ==================== */
+        /* ==================== 生物生成 ==================== */
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(WitherSpawnNoExplosion.class)
-    public static boolean witherSpawnNoExplosion = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(NoBabyNaturalSpawn.class)
+        public static boolean noBabyNaturalSpawn = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(WitherIgnorePlayer.class)
-    public static boolean witherIgnorePlayer = false;
+        /* ==================== 凋灵 ==================== */
 
-    /* ==================== 生物行为 # 不死 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(WitherSpawnNoExplosion.class)
+        public static boolean witherSpawnNoExplosion = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(UndyingFakePlayer.class)
-    public static UndyingEntityOptions undyingFakePlayer = UndyingEntityOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(WitherIgnorePlayer.class)
+        public static boolean witherIgnorePlayer = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(UndyingSnowGolem.class)
-    public static UndyingEntityOptions undyingSnowGolem = UndyingEntityOptions.FALSE;
+        /* ==================== 不死 ==================== */
 
-    /* ==================== 方块交互 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(UndyingFakePlayer.class)
+        public static UndyingEntityOptions undyingFakePlayer = UndyingEntityOptions.FALSE;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(LargeBucket.class)
-    public static boolean largeBucket = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(UndyingSnowGolem.class)
+        public static UndyingEntityOptions undyingSnowGolem = UndyingEntityOptions.FALSE;
 
-    @Rule(categories = {FECA, SURVIVAL, FEATURE})
-    @RuleImplBy(FakeBrittleIce.class)
-    public static boolean fakeBrittleIce = false;
+    }
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(HardTurtleEgg.class)
-    public static boolean hardTurtleEgg = false;
+    public static final class Block {
+        private Block() {}
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(ForceTurtleEggHatching.class)
-    public static boolean forceTurtleEggHatching = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(HardTurtleEgg.class)
+        public static boolean hardTurtleEgg = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(ImpactResistantPot.class)
-    public static boolean impactResistantPot = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(ForceTurtleEggHatching.class)
+        public static boolean forceTurtleEggHatching = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(PotBreakingDropMode.class)
-    public static PotBreakingDropModeOptions potBreakingDropMode = PotBreakingDropModeOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(ImpactResistantPot.class)
+        public static boolean impactResistantPot = false;
 
-    /* ==================== 方块交互 # 骨粉 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(PotBreakingDropMode.class)
+        public static PotBreakingDropModeOptions potBreakingDropMode = PotBreakingDropModeOptions.FALSE;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(RipenableSugarcane.class)
-    public static boolean ripenableSugarcane = false;
+        /* ==================== 骨粉 ==================== */
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(RipenableCactus.class)
-    public static boolean ripenableCactus = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(RipenableSugarcane.class)
+        public static boolean ripenableSugarcane = false;
 
-    @Rule(
-            categories = {FECA, SURVIVAL},
-            options = {"0", "0.5", "1"},
-            strict = false,
-            validators = Validators.Probablity.class
-    )
-    @RuleImplBy(BetterWheatRipen.class)
-    public static float betterWheatRipen = 0F;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(RipenableCactus.class)
+        public static boolean ripenableCactus = false;
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(BetterGlowLichenCopy.class)
-    public static boolean betterGlowLichenCopy = false;
+        @Rule(
+                categories = {FECA, SURVIVAL},
+                options = {"0", "0.5", "1"},
+                strict = false,
+                validators = Validators.Probablity.class
+        )
+        @RuleImplBy(BetterWheatRipen.class)
+        public static float betterWheatRipen = 0F;
 
-    /* ==================== 物品与装备 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(BetterGlowLichenCopy.class)
+        public static boolean betterGlowLichenCopy = false;
+    }
 
-    @Rule(categories = {FECA, SURVIVAL})
-    @RuleImplBy(ActiveMending.class)
-    public static ActiveMendingOptions activeMending = ActiveMendingOptions.FALSE;
+    public static final class Fn {
+        private Fn() {}
 
-    @Rule(categories = {FECA, SURVIVAL}, options = {"-1", "1", "16", "64"})
-    @RuleImplBy(StackableTotemOfUndying.class)
-    public static int stackableTotemOfUndying = -1;
+        /* ==================== 拓展 ==================== */
 
-    /* ==================== 无限库存 ==================== */
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(CollectibleSpawnEgg.class)
+        public static CollectibleSpawnEggOptions collectibleSpawnEgg = CollectibleSpawnEggOptions.FALSE;
 
-    @Rule(categories = {FECA})
-    @RuleImplBy(InfinityInventory.class)
-    public static CommandPermissionOptions infinityInventory = CommandPermissionOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(LargeBucket.class)
+        public static boolean largeBucket = false;
 
-    @Rule(categories = {FECA})
-    @RuleImplBy(InfinityInventoryMenu.class)
-    public static boolean infinityInventoryMenu = false;
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(ActiveMending.class)
+        public static ActiveMendingOptions activeMending = ActiveMendingOptions.FALSE;
 
-    @Rule(
-            categories = {FECA},
-            options = {"0", "4", "8"},
-            strict = false,
-            validators = Validators.NonNegativeNumber.class
-    )
-    @RuleImplBy(InfinityInventoryCraftRecursionDepth.class)
-    public static int infinityInventoryCraftRecursionDepth = 0;
+        @Rule(categories = {FECA, SURVIVAL}, options = {"-1", "1", "16", "64"})
+        @RuleImplBy(StackableTotemOfUndying.class)
+        public static int stackableTotemOfUndying = -1;
 
-    @Rule(categories = {FECA, COMMAND})
-    @RuleImplBy(CommandInfinityInventorySync.class)
-    public static boolean commandInfinityInventorySync = false;
+        @Rule(
+                categories = {FECA, SURVIVAL},
+                options = {"0", "4", "8", "16", "32", "64"},
+                strict = false,
+                validators = PickupRangeExtendMaxValidator.class
+        )
+        @RuleImplBy(ItemPickupRangeExtendMax.class)
+        public static float itemPickupRangeExtendMax = 4.0F;
 
-    @Rule(categories = {FECA, COMMAND, SURVIVAL})
-    @RuleImplBy(CommandInfinityInventoryStorePicked.class)
-    public static boolean commandInfinityInventoryStorePicked = false;
+        @Rule(categories = {FECA, SURVIVAL, COMMAND})
+        @RuleImplBy(CommandItemPickupRangeExtend.class)
+        public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
 
-    /* ==================== 拾取范围 ==================== */
+        /* ==================== 移植 ==================== */
 
-    @Rule(
-            categories = {FECA, SURVIVAL},
-            options = {"0", "4", "8", "16", "32", "64"},
-            strict = false,
-            validators = PickupRangeExtendMaxValidator.class
-    )
-    @RuleImplBy(ItemPickupRangeExtendMax.class)
-    public static float itemPickupRangeExtendMax = 4.0F;
+        @Rule(categories = {FECA, SURVIVAL, FEATURE})
+        @RuleImplBy(FakeBrittleIce.class)
+        public static boolean fakeBrittleIce = false;
+    }
 
-    @Rule(categories = {FECA, SURVIVAL, COMMAND})
-    @RuleImplBy(CommandItemPickupRangeExtend.class)
-    public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
+    public static final class InfinityInventory {
+        private InfinityInventory() {}
 
-    /* ==================== 配方 ==================== */
+        @Rule(categories = {FECA})
+        @RuleImplBy(feca.function.infinityInventory.InfinityInventory.class)
+        public static CommandPermissionOptions infinityInventory = CommandPermissionOptions.FALSE;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(ReverseWoolCrafting.class)
-    public static boolean reverseWoolCrafting = false;
+        @Rule(categories = {FECA})
+        @RuleImplBy(InfinityInventoryMenu.class)
+        public static boolean infinityInventoryMenu = false;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(CarpetColorExtraction.class)
-    public static ColorExtractionOptions carpetColorExtraction = ColorExtractionOptions.FALSE;
+        @Rule(
+                categories = {FECA},
+                options = {"0", "4", "8"},
+                strict = false,
+                validators = Validators.NonNegativeNumber.class
+        )
+        @RuleImplBy(InfinityInventoryCraftRecursionDepth.class)
+        public static int infinityInventoryCraftRecursionDepth = 0;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(CraftableReinforcedDeepslate.class)
-    public static boolean craftableReinforcedDeepslate = false;
+        @Rule(categories = {FECA, COMMAND})
+        @RuleImplBy(CommandInfinityInventorySync.class)
+        public static boolean commandInfinityInventorySync = false;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(CraftableCobweb.class)
-    public static boolean craftableCobweb = false;
+        @Rule(categories = {FECA, COMMAND, SURVIVAL})
+        @RuleImplBy(CommandInfinityInventoryStorePicked.class)
+        public static boolean commandInfinityInventoryStorePicked = false;
+    }
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(CraftableAmethystBud.class)
-    public static boolean craftableAmethystBud = false;
+    public static final class Recipe {
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(ReverseWoolCrafting.class)
+        public static boolean reverseWoolCrafting = false;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(ConcretePowderFiredIntoGlass.class)
-    public static boolean concretePowderFiredIntoGlass = false;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(CarpetColorExtraction.class)
+        public static ColorExtractionOptions carpetColorExtraction = ColorExtractionOptions.FALSE;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(WashableTerracotta.class)
-    public static boolean washableTerracotta = false;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(CraftableReinforcedDeepslate.class)
+        public static boolean craftableReinforcedDeepslate = false;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(FastOxidation.class)
-    public static boolean fastOxidation = false;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(CraftableCobweb.class)
+        public static boolean craftableCobweb = false;
 
-    @Rule(categories = {FECA, SURVIVAL, RECIPE})
-    @RuleImplBy(FastOxidationBoost.class)
-    public static boolean fastOxidationBoost = false;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(CraftableAmethystBud.class)
+        public static boolean craftableAmethystBud = false;
 
-    /* ==================== 命令 ==================== */
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(ConcretePowderFiredIntoGlass.class)
+        public static boolean concretePowderFiredIntoGlass = false;
 
-    @Rule(categories = {FECA, COMMAND, CREATIVE})
-    @RuleImplBy(CommandObserverFreezeAreas.class)
-    public static CommandPermissionOptions commandObserverFreezeAreas = CommandPermissionOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(WashableTerracotta.class)
+        public static boolean washableTerracotta = false;
 
-    @Rule(categories = {FECA, COMMAND, SURVIVAL})
-    @RuleImplBy(CommandVillagerTradableItem.class)
-    public static CommandPermissionOptions commandVillagerTradableItem = CommandPermissionOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(FastOxidation.class)
+        public static boolean fastOxidation = false;
 
-    @Rule(categories = {FECA, COMMAND, SURVIVAL})
-    @RuleImplBy(CommandHome.class)
-    public static CommandPermissionOptions commandHome = CommandPermissionOptions.FALSE;
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(FastOxidationBoost.class)
+        public static boolean fastOxidationBoost = false;
+    }
+
+    public static final class Command {
+        private Command() {}
+
+        @Rule(categories = {FECA, COMMAND, CREATIVE})
+        @RuleImplBy(CommandObserverFreezeAreas.class)
+        public static CommandPermissionOptions commandObserverFreezeAreas = CommandPermissionOptions.FALSE;
+
+        @Rule(categories = {FECA, COMMAND, SURVIVAL})
+        @RuleImplBy(CommandVillagerTradableItem.class)
+        public static CommandPermissionOptions commandVillagerTradableItem = CommandPermissionOptions.FALSE;
+
+        @Rule(categories = {FECA, COMMAND, SURVIVAL})
+        @RuleImplBy(CommandHome.class)
+        public static CommandPermissionOptions commandHome = CommandPermissionOptions.FALSE;
+    }
 }

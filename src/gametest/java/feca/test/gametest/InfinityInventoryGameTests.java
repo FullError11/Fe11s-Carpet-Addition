@@ -1,8 +1,8 @@
 package feca.test.gametest;
 
-import feca.function.CommandInfinityInventoryStorePicked;
-import feca.function.InfinityInventory;
-import feca.function.InfinityInventoryMenu;
+import feca.function.infinityInventory.CommandInfinityInventoryStorePicked;
+import feca.function.infinityInventory.InfinityInventory;
+import feca.function.infinityInventory.InfinityInventoryMenu;
 import feca.function.util.InfinityInventoryStorage;
 import feca.function.util.InfinityInventoryStorage.ItemStorageData;
 import feca.function.util.InfinityInventoryStorage.ItemStorageMap;

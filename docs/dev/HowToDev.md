@@ -8,7 +8,7 @@
 FeCA 是规则驱动的模组，任何功能都需要启用对应的规则来激活。
 在默认情况下，规则逻辑是被禁用的(即不修改原版行为)。
 
-想要添加规则，需要在 [Rules](../../src/main/java/feca/rule/Rules.java) 添加一个 static 字段。
+想要添加规则，需要在 [Rules](../../src/main/java/feca/rule/Rules.java) 的对应分组添加一个 static 字段。
 字段的类型就是规则的选项类型，字段名也会被 carpet 解析为规则名(详见 carpet)。  
 如果需要字段被当作规则名，则需要为其添加 `Rule` 注解，carpet 只将使用此注解的字段当作规则解析。  
 
@@ -23,7 +23,7 @@ FeCA 为了处理 java 的类懒初始化问题，设计了 `RuleImpl` 机制：
 
 对于规则实现类，还有如下约定：
 
-- 位于 [function](../../src/main/java/feca/function) 包下
+- 位于 [function](../../src/main/java/feca/function) 的对应分组包下
 - 实现了接口 [RuleImpl](../../src/main/java/feca/rule/util/RuleImpl.java) (这只是一个契约接口，无实际内容)
 
 对于规则实现类，会在模组初始化时被强制加载，所以它的 static 字段被保证初始化。
@@ -52,7 +52,8 @@ FeCA 追求尽可能少的在 mixin 内添加内容，
 
 对于必须在 mixin 内完成的内容(如添加字段等)，一般按服务规则进行分块。
 
-对于 Mixin 类的命名，FeCA 要求必须采用 `{TARGET_CLASS}Mixin`
+对于 Mixin 类的命名，FeCA 要求必须采用 `{TARGET_CLASS}Mixin`；  
+对于明确服务于某一规则的 Mixin，要求采用 `{RULE_NAME}_{TARGET_CLASS}Mixin`，并放在对应规则分组的子包下。
 
 ### Mixin方法命名
 

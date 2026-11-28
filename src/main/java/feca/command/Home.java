@@ -6,8 +6,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import feca.FeCA;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
+import feca.function.command.CommandHome;
 import feca.registry.OnInitializeCallbackRegistry;
-import feca.rule.Rules;
 import feca.util.EndServerTickTaskQueue;
 import feca.util.GameTime;
 import feca.util.PlayerUtils;
@@ -24,7 +24,7 @@ public class Home {
         OnInitializeCallbackRegistry.register(() -> {
             CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
                 dispatcher.register(Commands.literal("home")
-                        .requires(stack -> CommandHelper.canUseCommand(stack, Rules.commandHome))
+                        .requires(stack -> CommandHelper.canUseCommand(stack, CommandHome.getOption()))
                         .executes(Home::tpSelfHome)
                         .then(Commands.literal("self")
                                 .executes(Home::tpSelfHome)

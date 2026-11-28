@@ -1,6 +1,6 @@
 package feca.test.gametest;
 
-import feca.function.RipenableSugarcane;
+import feca.function.block.RipenableSugarcane;
 import feca.test.gametest.common.RipenableBlockGameTestUtil;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

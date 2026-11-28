@@ -1,6 +1,6 @@
 package feca.test.rule;
 
-import feca.function.InfinityInventoryCraftRecursionDepth;
+import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
 import feca.test.support.RulesAccess;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

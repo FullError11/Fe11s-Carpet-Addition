@@ -1,7 +1,7 @@
 package feca.test.gametest;
 
-import feca.function.CommandObserverFreezeAreas;
-import feca.function.CommandObserverFreezeAreas.NameableAABB;
+import feca.function.command.CommandObserverFreezeAreas;
+import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
 import feca.rule.option.CommandPermissionOptions;
 import feca.test.gametest.common.GameTestRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;

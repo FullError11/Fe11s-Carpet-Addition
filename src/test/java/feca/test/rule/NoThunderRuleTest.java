@@ -1,6 +1,6 @@
 package feca.test.rule;
 
-import feca.function.NoThunder;
+import feca.function.world.NoThunder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

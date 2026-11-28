@@ -1,7 +1,7 @@
 package feca.test.component.function;
 
-import feca.function.CommandObserverFreezeAreas.NameableAABB;
-import feca.function.CommandObserverFreezeAreas.NameableAABBMap;
+import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
+import feca.function.command.CommandObserverFreezeAreas.NameableAABBMap;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
