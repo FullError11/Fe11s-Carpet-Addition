@@ -13,9 +13,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.block.ColorCollection;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -799,7 +801,22 @@ public class InfinityInventoryStorage
             storage.registerComplexItemPushProcessor(item, shulkerBoxUnwrapper);
         });
 
-        // 烟花火箭：爆炸效果带来无限组合，只接受纯飞行时长的
+        // 烟花火箭：纯粹的
+        // 1. 无爆炸效果
+        // 2. 爆炸效果为符合此要求的:
+        //   // jsonc
+        //   explosions = [
+        //     {
+        //       colors = [单个游戏内置的染料颜色],
+        //       fade_colors = [],     // 默认值
+        //       has_trail = false,    // 默认值
+        //       has_twinkle = false,  // 默认值
+        //       shape = "small_ball", // 默认值
+        //     },
+        //     {
+        //       // 和上一个元素完全相同
+        //     }
+        //   ]
         storage.registerComplexItemPushProcessor(Items.FIREWORK_ROCKET, stack -> {
             if (stack.has(DataComponents.CUSTOM_NAME)) {
                 FeCA.LOGGER.debug("FireworkRocket has custom name, pass");
@@ -812,8 +829,24 @@ public class InfinityInventoryStorage
                 return ComplexItemPushProcessor.Result.PASS;
             }
 
-            if (!fireworks.explosions().isEmpty()) {
-                FeCA.LOGGER.debug("FireworkRocket fireworks has explosions, pass");
+            FireworkExplosion explosion = null;
+            for (var e : fireworks.explosions()) {
+                if (explosion == null) {
+                    if (e.colors().size() == 1
+                            && DyeColor.VALUES.stream().anyMatch(color -> color.getFireworkColor() == e.colors().getInt(0))
+                            && e.fadeColors().isEmpty()
+                            && !e.hasTrail()
+                            && !e.hasTwinkle()
+                            && e.shape() == FireworkExplosion.Shape.SMALL_BALL
+                    ) {
+                        explosion = e;
+                        continue;
+                    }
+                } else {
+                    if (explosion.equals(e)) continue;
+                }
+
+                FeCA.LOGGER.debug("FireworkRocket has a non-pure explosion, pass");
                 return ComplexItemPushProcessor.Result.PASS;
             }
 
