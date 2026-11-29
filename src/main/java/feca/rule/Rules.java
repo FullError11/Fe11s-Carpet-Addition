@@ -5,9 +5,8 @@ import carpet.api.settings.Rule;
 import carpet.api.settings.Validators;
 import feca.FeCA;
 import feca.function.block.*;
-import feca.function.command.CommandHome;
-import feca.function.command.CommandObserverFreezeAreas;
-import feca.function.command.CommandVillagerTradableItem;
+import feca.function.command.*;
+import feca.function.config.ItemPickupRangeExtendMax;
 import feca.function.entity.*;
 import feca.function.fn.*;
 import feca.function.infinityInventory.CommandInfinityInventoryStorePicked;
@@ -75,8 +74,8 @@ public final class Rules {
     }
 
     private static final List<Class<?>> GROUPS = List.of(
-            World.class,    Entity.class,   Block.class,
-            Fn.class,       Recipe.class,   Command.class,
+            World.class,    Entity.class,   Block.class,    Recipe.class,
+            Command.class,  Fn.class,       Config.class,
             InfinityInventory.class
     );
 
@@ -189,19 +188,6 @@ public final class Rules {
         @RuleImplBy(StackableTotemOfUndying.class)
         public static int stackableTotemOfUndying = -1;
 
-        @Rule(
-                categories = {FECA, SURVIVAL},
-                options = {"0", "4", "8", "16", "32", "64"},
-                strict = false,
-                validators = PickupRangeExtendMaxValidator.class
-        )
-        @RuleImplBy(ItemPickupRangeExtendMax.class)
-        public static float itemPickupRangeExtendMax = 4.0F;
-
-        @Rule(categories = {FECA, SURVIVAL, COMMAND})
-        @RuleImplBy(CommandItemPickupRangeExtend.class)
-        public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
-
         /* ==================== 移植 ==================== */
 
         @Rule(categories = {FECA, SURVIVAL, FEATURE})
@@ -298,5 +284,21 @@ public final class Rules {
         @Rule(categories = {FECA, COMMAND, SURVIVAL})
         @RuleImplBy(CommandHome.class)
         public static CommandPermissionOptions commandHome = CommandPermissionOptions.FALSE;
+
+        @Rule(categories = {FECA, SURVIVAL, COMMAND})
+        @RuleImplBy(CommandItemPickupRangeExtend.class)
+        public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
+
+    }
+
+    public static final class Config {
+        @Rule(
+                categories = {FECA, SURVIVAL},
+                options = {"0", "4", "8", "16", "32", "64"},
+                strict = false,
+                validators = PickupRangeExtendMaxValidator.class
+        )
+        @RuleImplBy(ItemPickupRangeExtendMax.class)
+        public static float itemPickupRangeExtendMax = 4.0F;
     }
 }

@@ -7,8 +7,8 @@ import feca.FeCA;
 import feca.command.argument.FloatArgument;
 import feca.command.util.CommandResult;
 import feca.command.util.PlayerExecutor;
-import feca.function.fn.CommandItemPickupRangeExtend;
-import feca.function.fn.ItemPickupRangeExtendMax;
+import feca.function.command.CommandItemPickupRangeExtend;
+import feca.function.config.ItemPickupRangeExtendMax;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -42,8 +42,8 @@ public class ItemPickupRangeExtend {
         return PlayerExecutor.requireExecByPlayer(ctx, player -> {
             ctx.getSource().sendSuccess(() -> Component.translatable(
                     "feca.msg.cmd.itemPickupRangeExtend.query",
-                    ItemPickupRangeExtendMax.range(player).getExtraRange(),
-                    ItemPickupRangeExtendMax.extraRangeOf(player),
+                    CommandItemPickupRangeExtend.range(player).getExtraRange(),
+                    CommandItemPickupRangeExtend.extraRangeOf(player),
                     ItemPickupRangeExtendMax.limit()
             ), false);
             return CommandResult.SUCCESS;
@@ -52,7 +52,7 @@ public class ItemPickupRangeExtend {
 
     private static int reset(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         return PlayerExecutor.requireExecByPlayer(ctx, player -> {
-            ItemPickupRangeExtendMax.range(player).clear();
+            CommandItemPickupRangeExtend.range(player).clear();
             ctx.getSource().sendSuccess(() -> Component.translatable(
                     "feca.msg.cmd.itemPickupRangeExtend.reset"), false);
             return CommandResult.SUCCESS;
@@ -72,7 +72,7 @@ public class ItemPickupRangeExtend {
                 return CommandResult.FAILURE;
             }
 
-            ItemPickupRangeExtendMax.range(player).setExtraRange(requested);
+            CommandItemPickupRangeExtend.range(player).setExtraRange(requested);
 
             ctx.getSource().sendSuccess(() -> Component.translatable(
                     "feca.msg.cmd.itemPickupRangeExtend.set", requested), false);

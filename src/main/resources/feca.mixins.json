@@ -18,7 +18,7 @@
         "command.CommandObserverFreezeAreas_LevelChunkMixin",
         "fn.CollectibleSpawnEgg_LivingEntityMixin",
         "command.CommandObserverFreezeAreas_ObserverBlockMixin",
-        "fn.ItemPickupRangeExtendMax_PlayerMixin",
+        "command.CommandItemPickupRangeExtend_PlayerMixin",
         "block.PotBreakingDropMode_DecoratedPotBlockMixin",
         "RecipeManagerMixin",
         "infinityInventory.InfinityInventory_ServerGamePacketListenerImplMixin",
