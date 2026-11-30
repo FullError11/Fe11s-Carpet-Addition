@@ -24,9 +24,12 @@ import feca.function.util.InfinityInventoryStorage;
 import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.network.InfinityInventoryNetworking;
 import feca.util.ContainerHelper;
+import feca.util.ContainerItemStackAccessor;
+import feca.util.PlayerInventoryHelper;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.option.CommandPermissionOptions;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.util.BooleanFunction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -39,8 +42,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Contract;
@@ -302,11 +307,16 @@ public class InfinityInventory {
         private static ArgumentBuilder<CommandSourceStack, ?> take(CommandBuildContext buildContext) {
             interface ExecutorCreator {
                 @Contract(pure = true)
-                static @NonNull Command<CommandSourceStack> create(CountGetter countGetter, boolean doBest) {
+                static @NonNull Command<CommandSourceStack> create(CountGetter countGetter, boolean doBest, boolean boxed) {
                     return PlayerExecutor.requireExecByPlayer((ctx, player) -> {
                         var template = templateOf(ctx);
                         var inventory = player.getInventory();
                         var storage = getStorage(player);
+
+                        if (boxed) {
+                            final var boxCount = doBest ? 0 : countGetter.get(ctx, inventory, template);
+                            return takeBoxed(ctx, player, inventory, storage, template, boxCount, doBest);
+                        }
 
                         var single = template.newStack(1);
                         var hasCount = storage.getCount(template);
@@ -358,22 +368,152 @@ public class InfinityInventory {
                         return CommandResult.SUCCESS;
                     });
                 }
+
+                private static int takeBoxed(
+                        @NonNull CommandContext<CommandSourceStack> ctx,
+                        @NonNull ServerPlayer player,
+                        @NonNull Inventory inventory,
+                        @NonNull InfinityInventoryStorage storage,
+                        @NonNull ItemTemplate template,
+                        int boxCount,
+                        boolean doBest
+                ) {
+                    var source = ctx.getSource();
+                    var single = template.newStack(1);
+                    var name = single.getHoverName();
+                    var nonEquipment = inventory.getNonEquipmentItems();
+
+                    if (ContainerItemStackAccessor.isShulkerBox(single)) {
+                        // 潜影盒不能再装进潜影盒：退化为「取一组」，与菜单右键取盒一致
+                        var hasCount = storage.getCount(template);
+                        if (hasCount <= 0) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.notEnough", hasCount, 1));
+                            return CommandResult.FAILURE;
+                        }
+
+                        var canStoreCount = ContainerHelper.canStoreCount(nonEquipment, single);
+                        if (canStoreCount <= 0) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.noSpace", canStoreCount, 1));
+                            return CommandResult.FAILURE;
+                        }
+
+                        var popped = storage.tryPopTo(template, single.getMaxStackSize(), nonEquipment);
+                        if (popped <= 0) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.noSpace", canStoreCount,
+                                    single.getMaxStackSize()));
+                            return CommandResult.FAILURE;
+                        }
+
+                        source.sendSystemMessage(Component.translatable(
+                                "feca.msg.cmd.infinityInventory.take.succ", popped, name, storage.getCount(template)));
+                        return CommandResult.SUCCESS;
+                    }
+
+                    var hasCount = storage.getCount(template);
+                    if (hasCount <= 0) {
+                        source.sendFailure(Component.translatable(
+                                "feca.msg.cmd.infinityInventory.take.notEnough", hasCount, 1));
+                        return CommandResult.FAILURE;
+                    }
+
+                    final var perBox = single.getMaxStackSize() * ShulkerBoxBlockEntity.CONTAINER_SIZE;
+                    final var boxesByItem = (int) (((long) hasCount + perBox - 1) / perBox);
+                    final var boxesByShulker = storage.getCount(Items.SHULKER_BOX);
+                    final var boxesBySpace = ContainerHelper.canStoreCount(nonEquipment, Items.SHULKER_BOX.getDefaultInstance());
+                    final var maxBoxes = Math.min(boxesByItem, Math.min(boxesByShulker, boxesBySpace));
+
+                    final int boxes;
+                    if (!doBest) {
+                        if (!requireCountIsPositive(boxCount, ctx)) return CommandResult.FAILURE;
+
+                        if (boxCount > boxesByItem) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.notEnough",
+                                    hasCount, (long) boxCount * perBox));
+                            return CommandResult.FAILURE;
+                        }
+
+                        if (boxCount > boxesByShulker) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.box.noShulker", boxCount, boxesByShulker));
+                            return CommandResult.FAILURE;
+                        }
+
+                        if (boxCount > boxesBySpace) {
+                            source.sendFailure(Component.translatable(
+                                    "feca.msg.cmd.infinityInventory.take.box.noSpace", boxesBySpace, boxCount));
+                            return CommandResult.FAILURE;
+                        }
+
+                        boxes = boxCount;
+                    } else {
+                        if (maxBoxes <= 0) {
+                            // 物品数量已在上面校验过非 0，此时只可能是缺空盒或背包放不下
+                            var msg = boxesByShulker <= 0
+                                    ? Component.translatable(
+                                        "feca.msg.cmd.infinityInventory.take.box.noShulker", 1, boxesByShulker)
+                                    : Component.translatable(
+                                        "feca.msg.cmd.infinityInventory.take.box.noSpace", boxesBySpace, 1);
+                            source.sendFailure(msg);
+                            return CommandResult.FAILURE;
+                        }
+
+                        boxes = maxBoxes;
+                    }
+
+                    int takenBoxes = 0;
+                    int takenItems = 0;
+                    for (int i = 0; i < boxes; i++) {
+                        // 已整体校验过，理论不会失败；失败时立即停手，已装好的盒子照常发放
+                        if (!storage.pop(Items.SHULKER_BOX, 1)) break;
+
+                        var shulker = Items.SHULKER_BOX.getDefaultInstance();
+                        var box = ContainerItemStackAccessor.open(shulker);
+                        var put = storage.tryPopTo(template, perBox, box.list());
+
+                        // 未装入任何物品时不写 CONTAINER 组件：空的容器组件会让盒子变成带组件的变体条目
+                        if (put > 0) box.save();
+
+                        takenItems += put;
+                        PlayerInventoryHelper.giveOrDrop(player, shulker);
+                        takenBoxes++;
+                    }
+
+                    source.sendSystemMessage(Component.translatable(
+                            "feca.msg.cmd.infinityInventory.take.box.succ",
+                            takenBoxes, name, takenItems, storage.getCount(template)));
+                    return CommandResult.SUCCESS;
+                }
             }
 
+
+            BooleanFunction<ArgumentBuilder<CommandSourceStack, ?>> createSubCommandTree = (boxed) -> {
+                return Arguments.ITEM.require(buildContext)
+                        .suggests(new SuggestionProviders.InventoryItemPriority(Arguments.ITEM.argumentType(buildContext)))
+                        .then(Arguments.COUNT.require()
+                                .executes(ExecutorCreator.create(CountGetter.FROM_ARGUMENT, false, boxed))
+                        )
+                        .then(Commands.literal("full")
+                                .executes(ExecutorCreator.create((_, inventory, template) -> {
+                                    return ContainerHelper.canStoreCount(
+                                            inventory.getNonEquipmentItems(), template.newStack(1));
+                                }, true, boxed))
+                        );
+            };
+
             return Commands.literal("take")
-                    .then(Arguments.ITEM.require(buildContext)
-                            .suggests(new SuggestionProviders.InventoryItemPriority(Arguments.ITEM.argumentType(buildContext)))
-                            .then(Arguments.COUNT.require()
-                                    .executes(ExecutorCreator.create(CountGetter.FROM_ARGUMENT, false))
-                            )
-                            .then(Commands.literal("full")
-                                    .executes(ExecutorCreator.create((_, inventory, template) -> {
-                                        return ContainerHelper.canStoreCount(
-                                                inventory.getNonEquipmentItems(), template.newStack(1));
-                                    }, true))
-                            )
+                    .then(createSubCommandTree.apply(false))
+                    .then(Commands.literal("item")
+                            .then(createSubCommandTree.apply(false))
+                    )
+                    .then(Commands.literal("box")
+                            .then(createSubCommandTree.apply(true))
                     );
         }
+
         private static ArgumentBuilder<CommandSourceStack, ?> takeToPointingContainer(CommandBuildContext buildContext) {
             return Commands.literal("takeToPointingContainer")
                     .then(Arguments.ITEM.require(buildContext)

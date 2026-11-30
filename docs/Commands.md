@@ -54,21 +54,37 @@ FeCA 的命令全部由 carpet 规则 `command*` 控制权限：规则值为 `tr
 
 ### `/infinityInventory`
 
-按**物品 + 数据组件**存取无限库存。`store` 从背包存入，`store <物品[组件]> <数量>` 存入指定数量、
-`store <物品[组件]> all` 存入背包内该条目的全部、`store allStackable` 存入所有可堆叠物品；
-`take <物品[组件]> <数量>` 取出指定数量、`take <物品[组件]> full` 一直取到背包放不下；
-`count <物品[组件]>` 查询库存数量；`variants <物品>` 列出该物品在库存里的全部条目（无组件条目 + 带组件变体）。
+按**物品 + 数据组件**存取无限库存。
 
-`storePicked` 切换「拾取进入无限库存」：开启后玩家碰到的掉落物直接进入无限库存，不再进背包。
-`storePicked enable` / `disable` 显式开关；
-详见 [Rules/commandinfinityinventorystorepicked](Rules.md#拾取进入无限库存-commandinfinityinventorystorepicked)。
+- `store` 从背包存入：
+    - `store <物品[组件]> <数量>` 存入指定数量；
+    - `store <物品[组件]> all` 存入背包内该条目的全部；
+    - `store allStackable` 存入所有可堆叠物品；
+- `take` 取出到背包
+    - `take <物品[组件]> <数量>` 取出指定数量；
+    - `take <物品[组件]> full` 一直取到背包放不下；
+    - `take box <物品[组件]> <盒数>` 把条目装进潜影盒后取出，数量单位是**盒**，
+    - `take box <物品[组件]> full` 取到物品 / 空盒 / 背包空间任一先耗尽为止。
+    
+    每盒容量为该物品的最大堆叠 × `ShulkerBoxBlockEntity.CONTAINER_SIZE`(如果其它模组修改潜影盒大小时改动了此处，则FeCA可自适应)；  
+    末盒允许装不满；  
+    空潜影盒只从无限库存消耗，缺盒会直接失败。
+- `count <物品[组件]>` 查询库存数量；
+- `variants <物品>` 列出该物品在库存里的全部条目（无组件条目 + 带组件变体）。
 
-面向容器方块（或实体容器）的操作：`storePointingContainer all` 把**准心指向的容器**里的物品全部存入库存
-（拒绝入库的槽位保持原样）；`storePointingContainer <物品[组件]>` 只存入该条目；
-`takeToPointingContainer <物品[组件]>` 从库存取出该条目并尽量填满指向的容器（先并入同类槽位，再填空槽；
-装不下的部分留在库存里，允许部分成功）。
-“指向”按玩家视线判定：方块容器（箱子、木桶、潜影盒、发射器等）优先，被非容器方块挡住视为未指向；
-没有方块命中时才会寻找视线上的实体容器（箱子矿车、运输船）。
+- `storePicked` 切换「拾取进入无限库存」：开启后玩家碰到的掉落物直接进入无限库存，不再进背包。
+    -`storePicked enable` / `disable` 显式开关；
+
+    详见 [Rules/commandinfinityinventorystorepicked](Rules.md#拾取进入无限库存-commandinfinityinventorystorepicked)。
+
+- 面向容器方块（或实体容器）的操作：
+    - `storePointingContainer all` 把**准心指向的容器**里的物品全部存入库存（拒绝入库的槽位保持原样）；
+    - `storePointingContainer <物品[组件]>` 只存入该条目；
+    - `takeToPointingContainer <物品[组件]>` 从库存取出该条目并尽量填满指向的容器
+    （先并入同类槽位，再填空槽；装不下的部分留在库存里，允许部分成功）。
+
+    “指向”按玩家视线判定：方块容器（箱子、木桶、潜影盒、发射器等）优先，被非容器方块挡住视为未指向；
+    没有方块命中时才会寻找视线上的实体容器（箱子矿车、运输船）。
 
 条目展示顺序统一由预设序列（`assets/feca/infinity_inventory_item_sequence.json`）决定：**按物品分组**——同一物品的主条目在前，它的变体紧随其后；组间按序列的登记顺序，未登记物品按 id 字符顺序排在最后，组内变体保持入库顺序。数量不参与排序，取物时条目不会因数量变化而跳动。
 例如石头存有「无组件 1000 / 命名a 100 / 命名b 100 / 命名c 10000 / 命名d 10」时，顺序是
