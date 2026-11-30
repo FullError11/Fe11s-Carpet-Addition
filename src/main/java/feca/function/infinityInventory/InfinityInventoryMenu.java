@@ -1053,9 +1053,9 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
         public PrevPageVirtualSlot(int slotIndex) { super(slotIndex); }
 
         @Override
-        public void clicked(ContainerInput input, int buttonNum) {
-            if (input == ContainerInput.PICKUP && buttonNum == 0) {
-                page.prev();
+        public void clicked(@NonNull ContainerInput input, int buttonNum) {
+            switch (input) {
+                case PICKUP, QUICK_MOVE: page.prev();
             }
         }
 
@@ -1074,9 +1074,9 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
         public NextPageVirtualSlot(int slotIndex) { super(slotIndex); }
 
         @Override
-        public void clicked(ContainerInput input, int buttonNum) {
-            if (input == ContainerInput.PICKUP && buttonNum == 0) {
-                page.next();
+        public void clicked(@NonNull ContainerInput input, int buttonNum) {
+            switch (input) {
+                case PICKUP, QUICK_MOVE: page.next();
             }
         }
 
