@@ -1,8 +1,11 @@
 package feca.test.gametest;
 
 import carpet.CarpetServer;
+import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
 import feca.function.util.InfinityInventoryCraftHelper;
 import feca.function.util.InfinityInventoryStorage;
+import feca.rule.Rules;
+import feca.test.gametest.common.RuleSwap;
 import feca.util.CraftingRecipeCaches;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -89,6 +92,54 @@ public class InfinityInventoryCraftRecursionGameTests {
     }
 
     @GameTest
+    public void reverseRecipeIsSkippedWhenRuleEnabled(@NonNull GameTestHelper helper) {
+        // 回归护栏：规则开启时，「铁块 → 9 铁锭」不应再借 9铁锭→铁块 自我放大。
+        // 库存只有 1 个铁块，正确估算就是 1 次；错误实现会给出 2 次。
+        final InfinityInventoryStorage storage = InfinityInventoryStorage.create();
+        storage.push(new ItemStack(Items.IRON_BLOCK, 1));
+
+        final CraftingInput input = CraftingInput.of(3, 3, List.of(
+                new ItemStack(Items.IRON_BLOCK), ItemStack.EMPTY, ItemStack.EMPTY,
+                ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
+                ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY));
+
+        final var recipe = helper.getLevel().recipeAccess()
+                .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
+                .orElseThrow(() -> helper.assertionException("铁块拆锭配方未命中"))
+                .value();
+
+        try (var ignored = RuleSwap.of(
+                () -> Rules.InfinityInventory.infinityInventoryCraftRecursionDepth,
+                v -> Rules.InfinityInventory.infinityInventoryCraftRecursionDepth = v,
+                4)) {
+            // 必须让规则真的处于开启状态，否则走的是非递归口径，测不到这段逻辑
+            final int depth = InfinityInventoryCraftRecursionDepth.depth();
+            if (depth <= 0) {
+                throw helper.assertionException("规则应已开启，实际 depth=" + depth);
+            }
+
+            final var context = InfinityInventoryCraftHelper.createRecursiveContext(
+                    storage, helper.getLevel().recipeAccess());
+            // 菜单 maxCraftableCount 实际调用的方法
+            final int times = context.approxCraftableTimes(recipe, input, depth);
+            if (times != 1) {
+                throw helper.assertionException(
+                        "规则开启(depth=" + depth + ")时「铁块 → 9 铁锭」应估为 1 次，实际 " + times);
+            }
+
+            // 菜单挑选配方时用的可用量口径：铁块只有库存 1 个
+            final int blockAvailable = context.availableCountGetter(depth)
+                    .applyAsInt(Items.IRON_BLOCK.getDefaultInstance());
+            if (blockAvailable != 1) {
+                throw helper.assertionException(
+                        "规则开启时铁块可用量应只有库存 1，实际 " + blockAvailable);
+            }
+        }
+
+        helper.succeed();
+    }
+
+    @GameTest
     public void recipeCycleDoesNotRecurseForever(@NonNull GameTestHelper helper) {
         // 铁块 ← 9 铁锭、铁锭 ← 铁块 是原版就存在的环状配方
         final InfinityInventoryStorage storage = InfinityInventoryStorage.create();
@@ -106,11 +157,9 @@ public class InfinityInventoryCraftRecursionGameTests {
                 .value();
         final int times = context.approxCraftableTimes(ironBlockRecipe, input, 4);
 
-        if (times < 1) {
-            throw helper.assertionException("1 个铁块应能拆出 9 个铁锭以支撑 1 次合成，实际可合成次数为 " + times);
-        }
-        if (times > 1) {
-            throw helper.assertionException("环状配方不应凭一个铁块无限放大，实际可合成次数为 " + times);
+        if (times != 0) {
+            throw helper.assertionException(
+                    "想产出铁块时不应靠 铁块->铁锭->铁块 自我放大，实际可合成次数为 " + times);
         }
 
         helper.succeed();

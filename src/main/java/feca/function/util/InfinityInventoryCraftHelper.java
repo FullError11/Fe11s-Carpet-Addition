@@ -328,29 +328,45 @@ public final class InfinityInventoryCraftHelper {
         /// @param depth 允许为它继续向下合成的次数（含它自身这一层），{@code 0} 表示只算库存
         /// @return 可用量；超预算或遇到环状配方时退化为库存量
         public int availableCount(@NonNull Item item, int depth) {
+            return availableCount(item, depth, item);
+        }
+
+        /// 同 {@link #availableCount(Item, int)}，但显式指定整条递归链的「想要的产物」。
+        ///
+        /// @param wantOutput 本次递归想产出的物品，整条链上保持不变；
+        ///                   用于跳过「输入全是它」的配方（见 {@link #hasOnlyInput}）
+        private int availableCount(@NonNull Item item, int depth, @NonNull Item wantOutput) {
             int stock = storage.getCount(item);
             if (depth <= 0) return stock;
             // 环：这条路径上已经在展开这个物品，只算库存
             if (!visiting.add(item)) return stock;
 
             try {
-                var key = new AvailabilityKey(item, depth);
+                var key = new AvailabilityKey(item, depth, wantOutput);
                 Integer cached = memo.get(key);
                 if (cached != null) return cached;
 
                 long best = 0;
-                var ingredientCounts = availableCountGetter(depth - 1);
                 for (var holder : CraftingRecipeCaches.getRecipe(item, recipeManager)) {
                     if (remainingEstimateNodes-- <= 0) break;
+
+                    var ingredientCounts = availableCountGetter(depth - 1, wantOutput);
 
                     // 剪枝：该配方在当前库存与层数下连一次都凑不出，就不必再往下展开
                     int times = CraftingRecipeCaches.Recipes.craftable(holder, ingredientCounts);
                     if (times <= 0) continue;
 
-                    int perCraft = outputCount(holder, ingredientCounts);
-                    if (perCraft <= 0) continue;
+                    CraftingInput input = CraftingRecipeCaches.Recipes.inputFor(holder, ingredientCounts);
+                    if (input == null) continue;
 
-                    best = Math.max(best, (long) times * perCraft);
+                    // 输入全是 目标产物：
+                    // 这是把刚产出的东西再当原料合回去（如 9 铁锭 -> 铁块 用于凑铁锭），直接跳过
+                    if (hasOnlyInput(input, wantOutput)) continue;
+
+                    ItemStack output = holder.value().assemble(input);
+                    if (output.isEmpty()) continue;
+
+                    best = Math.max(best, (long) times * output.getCount());
                 }
 
                 int result = (int) Math.min((long) stock + best, Integer.MAX_VALUE);
@@ -359,6 +375,24 @@ public final class InfinityInventoryCraftHelper {
             } finally {
                 visiting.remove(item);
             }
+        }
+
+        /// 配方输入是否全部为 {@code item}（空槽不算）。
+        ///
+        /// 例：想要「铁锭」时，`9 铁锭 -> 铁块` 的输入全是铁锭，
+        /// 属于把要产出的东西原样当作原料，会把同一份库存算两遍，必须跳过。
+        ///
+        /// @param input 已按当前可用量装配好的配方输入
+        /// @param item  整条递归链想要的产物
+        private static boolean hasOnlyInput(@NonNull CraftingInput input, @NonNull Item item) {
+            boolean any = false;
+            for (int i = 0; i < input.size(); i++) {
+                ItemStack stack = input.getItem(i);
+                if (stack.isEmpty()) continue;
+                if (!stack.is(item)) return false;
+                any = true;
+            }
+            return any;
         }
 
         /// 估算当前输入最多能合成多少次。
@@ -372,9 +406,13 @@ public final class InfinityInventoryCraftHelper {
             Map<Item, Integer> perCraft = netConsumptionPerCraft(recipe, input);
             if (perCraft.isEmpty()) return Integer.MAX_VALUE;
 
+            // 整条递归链「想要的产物」= 目标配方的产物，用于跳过输入全是它的配方
+            ItemStack output = recipe.assemble(input);
+            if (output.isEmpty()) return 0;
+
             int result = Integer.MAX_VALUE;
             for (var e : perCraft.entrySet()) {
-                int available = availableCount(e.getKey(), Math.max(0, depth));
+                int available = availableCount(e.getKey(), Math.max(0, depth), output.getItem());
                 result = Math.min(result, available / e.getValue());
                 if (result <= 0) return 0;
             }
@@ -408,10 +446,13 @@ public final class InfinityInventoryCraftHelper {
             // 库存即将变化，先丢掉旧的可用量缓存
             memo.clear();
 
+            // 整条递归链「想要的产物」= 本次要执行的配方的产物
+            var wantOutput = perCraft.getItem();
+
             int times = ceilDiv(count, perCraft.getCount());
             for (var e : netConsumptionPerCraft(holder.value(), input).entrySet()) {
                 long needed = Math.min((long) e.getValue() * times, Integer.MAX_VALUE);
-                ensureCount(e.getKey(), (int) needed, depth, sideProductProcessor);
+                ensureCount(e.getKey(), (int) needed, depth, sideProductProcessor, wantOutput);
             }
 
             return tryCraftSafelyCount(storage, holder, input, count, sideProductProcessor, sideProductProcessor);
@@ -425,6 +466,16 @@ public final class InfinityInventoryCraftHelper {
         ///              {@code 0} 表示只能直接用库存
         private void ensureCount(
                 @NonNull Item item, int needed, int depth, @NonNull Consumer<ItemStack> sideProductProcessor) {
+            ensureCount(item, needed, depth, sideProductProcessor, item);
+        }
+
+        /// 同 {@link #ensureCount(Item, int, int, Consumer)}，但显式指定整条递归链的「想要的产物」。
+        ///
+        /// @param wantOutput 本次递归想产出的物品，整条链上保持不变；
+        ///                   用于跳过「输入全是它」的配方（见 {@link #hasOnlyInput}）
+        private void ensureCount(
+                @NonNull Item item, int needed, int depth, @NonNull Consumer<ItemStack> sideProductProcessor,
+                @NonNull Item wantOutput) {
             if (needed <= 0 || depth <= 0) return;
             if (storage.getCount(item) >= needed) return;
             if (remainingCraftSteps <= 0) return;
@@ -432,20 +483,24 @@ public final class InfinityInventoryCraftHelper {
             if (!visiting.add(item)) return;
 
             try {
-                var ingredientCounts = availableCountGetter(depth - 1);
-
-                // 选「按当前可用量能合成最多次」的配方，避免选中深层根本凑不出的配方
+                // 选「按当前可用量能合成最多次」的配方，避免选中深层根本凑不出的配方。
+                // 输入全是「想要的产物」的配方会把刚产出的东西再当原料合回去，直接跳过
+                var probeCounts = availableCountGetter(depth - 1, wantOutput);
                 RecipeHolder<CraftingRecipe> best = null;
                 int bestTimes = 0;
                 for (var holder : CraftingRecipeCaches.getRecipe(item, recipeManager)) {
-                    int times = CraftingRecipeCaches.Recipes.craftable(holder, ingredientCounts);
-                    if (times > bestTimes) {
-                        best = holder;
-                        bestTimes = times;
-                    }
+                    int times = CraftingRecipeCaches.Recipes.craftable(holder, probeCounts);
+                    if (times <= bestTimes) continue;
+
+                    var probeInput = CraftingRecipeCaches.Recipes.inputFor(holder, probeCounts);
+                    if (probeInput == null || hasOnlyInput(probeInput, wantOutput)) continue;
+
+                    best = holder;
+                    bestTimes = times;
                 }
                 if (best == null) return;
 
+                var ingredientCounts = availableCountGetter(depth - 1, wantOutput);
                 CraftingInput subInput = CraftingRecipeCaches.Recipes.inputFor(best, ingredientCounts);
                 if (subInput == null) return;
 
@@ -459,7 +514,7 @@ public final class InfinityInventoryCraftHelper {
                 // 先递归补齐子配方的原料
                 for (var e : netConsumptionPerCraft(best.value(), subInput).entrySet()) {
                     long required = Math.min((long) e.getValue() * craftTimes, Integer.MAX_VALUE);
-                    ensureCount(e.getKey(), (int) required, depth - 1, sideProductProcessor);
+                    ensureCount(e.getKey(), (int) required, depth - 1, sideProductProcessor, wantOutput);
                 }
 
                 // 再执行子合成，并把产物回存库存（收不下时交给调用方，避免物品丢失）
@@ -487,22 +542,20 @@ public final class InfinityInventoryCraftHelper {
         ///
         /// @param depth 允许为每种原料继续向下合成的次数（含该原料自身这一层），{@code 0} 表示只算库存
         public @NonNull ToIntFunction<ItemStack> availableCountGetter(int depth) {
-            return stack -> availableCount(stack.getItem(), depth);
+            return availableCountGetter(depth, null);
         }
 
-        /// 单次合成的产物数量；配方无法装配时返回 {@code 0}
-        private int outputCount(
-                @NonNull RecipeHolder<CraftingRecipe> holder,
-                @NonNull ToIntFunction<ItemStack> ingredientCounts) {
-            CraftingInput input = CraftingRecipeCaches.Recipes.inputFor(holder, ingredientCounts);
-            if (input == null) return 0;
-
-            ItemStack output = holder.value().assemble(input);
-            return output.isEmpty() ? 0 : output.getCount();
+        /// 同 {@link #availableCountGetter(int)}，但把整条递归链「想要的产物」带下去。
+        ///
+        /// @param wantOutput 本次递归想产出的物品；{@code null} 表示查询入口
+        private @NonNull ToIntFunction<ItemStack> availableCountGetter(int depth, @Nullable Item wantOutput) {
+            return stack -> wantOutput == null
+                    ? availableCount(stack.getItem(), depth)
+                    : availableCount(stack.getItem(), depth, wantOutput);
         }
 
         /// {@link #memo} 的缓存键
-        private record AvailabilityKey(@NonNull Item item, int depth) {}
+        private record AvailabilityKey(@NonNull Item item, int depth, @Nullable Item wantOutput) {}
     }
 
     // =========================================================
