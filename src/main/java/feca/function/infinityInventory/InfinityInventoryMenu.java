@@ -677,7 +677,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
 
         private static @NonNull ItemStack newPlaceholder() {
             var s = placeholder().getDefaultInstance();
-            s.set(DataComponents.CUSTOM_NAME,
+            s.set(DataComponents.ITEM_NAME,
                     Component.translatable("feca.msg.gui.infinityInventory.placeholder.craftInput"));
             return s;
         }
@@ -722,7 +722,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
             boolean craftable = craftData.isCraftable();
             int maxCraftable = craftable ? maxCraftableCount() : 0;
 
-            s.set(DataComponents.CUSTOM_NAME, craftable
+            s.set(DataComponents.ITEM_NAME, craftable
                     ? craftButtonName(craftData.output().getHoverName())
                     : Component.translatable("feca.msg.gui.infinityInventory.placeholder.noCraft"));
 
@@ -883,7 +883,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
 
         private static @NonNull ItemStack newPlaceholder() {
             var s = placeholder().getDefaultInstance();
-            s.set(DataComponents.CUSTOM_NAME,
+            s.set(DataComponents.ITEM_NAME,
                     Component.translatable("feca.msg.gui.infinityInventory.placeholder.noCraft"));
             return s;
         }
@@ -921,7 +921,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
 
         private static @NonNull ItemStack newPlaceholder() {
             var s = placeholder().getDefaultInstance();
-            s.set(DataComponents.CUSTOM_NAME,
+            s.set(DataComponents.ITEM_NAME,
                     Component.translatable("feca.msg.gui.infinityInventory.placeholder.noMatch"));
             return s;
         }
@@ -1063,7 +1063,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
         @Override
         protected @NonNull ItemStack buildIcon() {
             var s = Items.DYE.red().getDefaultInstance();
-            s.set(DataComponents.CUSTOM_NAME,
+            s.set(DataComponents.ITEM_NAME,
                     Component.translatable("feca.msg.gui.infinityInventory.page.prev"));
             return s;
         }
@@ -1084,7 +1084,7 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
         @Override
         protected @NonNull ItemStack buildIcon() {
             var s = Items.DYE.lime().getDefaultInstance();
-            s.set(DataComponents.CUSTOM_NAME,
+            s.set(DataComponents.ITEM_NAME,
                     Component.translatable("feca.msg.gui.infinityInventory.page.next"));
             return s;
         }
