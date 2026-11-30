@@ -296,6 +296,9 @@ public final class Rules {
         @RuleImplBy(CommandItemPickupRangeExtend.class)
         public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
 
+        @Rule(categories = {FECA, COMMAND})
+        @RuleImplBy(CommandFly.class)
+        public static CommandPermissionOptions commandFly = CommandPermissionOptions.FALSE;
     }
 
     public static final class Config {

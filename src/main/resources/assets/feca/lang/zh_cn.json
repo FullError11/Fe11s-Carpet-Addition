@@ -50,6 +50,10 @@
     "carpet.rule.commandHome.name": "home 命令",
     "carpet.rule.commandHome.desc": "允许玩家执行 home 命令返回重生点",
 
+    "carpet.rule.commandFly.name": "fly 命令",
+    "carpet.rule.commandFly.desc": "允许玩家执行 fly 命令切换自己的飞行能力",
+    "carpet.rule.commandFly.extra.1": "重新登录会丢失飞行能力与飞行状态",
+
     "carpet.rule.fakeBrittleIce.name": "冰冰冰",
     "carpet.rule.fakeBrittleIce.desc": "引入类似 26.4 脆冰的生成机制，但生成的是冰",
 
@@ -194,6 +198,9 @@
     "feca.msg.cmd.home.cancelled": "传送已取消",
     "feca.msg.cmd.home.countdown": "将在 %d 秒后传送",
     "feca.msg.cmd.home.done": "传送完成",
+
+    "feca.msg.cmd.fly.enabled": "飞行已启用",
+    "feca.msg.cmd.fly.disabled": "飞行已禁用",
 
     "feca.msg.cmd.villagerTradableItem.err.nonJob": "错误: 该村民没有工作",
     "feca.msg.cmd.villagerTradableItem.err.offersLocked": "错误: 该村民已进行过交易",

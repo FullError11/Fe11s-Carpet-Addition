@@ -50,6 +50,10 @@
     "carpet.rule.commandHome.name": "home command",
     "carpet.rule.commandHome.desc": "Allows players to run the home command to return to their respawn point",
 
+    "carpet.rule.commandFly.name": "fly command",
+    "carpet.rule.commandFly.desc": "Allows players to run the fly command to toggle their own flight ability",
+    "carpet.rule.commandFly.extra.1": "Logging in again loses the flight ability and the flying state",
+
     "carpet.rule.fakeBrittleIce.name": "Fake Brittle Ice",
     "carpet.rule.fakeBrittleIce.desc": "Adds a brittle ice style generation mechanic similar to 26.4, but it generates ice",
 
@@ -193,6 +197,9 @@
     "feca.msg.cmd.home.cancelled": "Teleport cancelled",
     "feca.msg.cmd.home.countdown": "Teleporting in %d seconds",
     "feca.msg.cmd.home.done": "Teleport complete",
+
+    "feca.msg.cmd.fly.enabled": "Flight enabled",
+    "feca.msg.cmd.fly.disabled": "Flight disabled",
 
     "feca.msg.cmd.villagerTradableItem.err.nonJob": "Error: that villager has no job",
     "feca.msg.cmd.villagerTradableItem.err.offersLocked": "Error: that villager has already traded",
