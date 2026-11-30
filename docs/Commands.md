@@ -31,17 +31,6 @@ FeCA 的命令全部由 carpet 规则 `command*` 控制权限：规则值为 `tr
 
 > 权限由规则 `commandHome` 控制；仅玩家可执行。
 
-### `/fly`
-
-切换自己的飞行能力（`mayfly`），不改变游戏模式。
-
-- `/fly` 切换当前状态；
-- `/fly enable` 开启；
-- `/fly disable` 关闭。
-
-> 权限由规则 `commandFly` 控制。  
-> 关闭飞行时同时清掉 `flying` 状态，玩家会立即下坠。  
-
 ### `/villagerTradableItem`
 
 对指定村民反复刷新交易列表，直到出现目标物品。`<villager>` 用实体选择器指定目标村民。

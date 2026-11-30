@@ -228,17 +228,6 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 允许玩家执行 `home` 返回重生点。
 
-### fly 命令 (`commandFly`)
-
-允许玩家执行 `fly` 切换自己的飞行能力（`mayfly`）。
-
-- `fly` 切换；
-- `fly enable` / `fly disable` 显式开关。
-
-> 关闭飞行时同时清掉 `flying` 状态，玩家会立即下坠。
-> 飞行能力不持久化：重新登录后 `mayfly` 与 `flying` 都会丢失，需要重新开启。
-> 拥有 `mayfly` 的玩家同时会免疫摔落伤害。
-
 ### 无限库存 (`infinityInventory`)
 
 允许玩家执行 `infinityInventory`，把物品按类型存入无限库存并按需取出（含轻松放置用的材料查询）。
