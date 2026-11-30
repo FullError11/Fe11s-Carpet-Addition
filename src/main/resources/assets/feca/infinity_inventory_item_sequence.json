@@ -115,8 +115,38 @@
                 "${namespace}:horn_${id}",
                 { "__dead_coral": [ "${namespace}", "${id}" ] }
             ]
+        },
+        "tool_and_weapon": {
+            "input": [ "namespace", "material" ],
+            "output": [
+                "${namespace}:${material}_shovel",
+                "${namespace}:${material}_pickaxe",
+                "${namespace}:${material}_axe",
+                "${namespace}:${material}_hoe",
+                "${namespace}:${material}_sword",
+                "${namespace}:${material}_spear"
+            ]
+        },
+        "armor": {
+            "input": [ "namespace", "material" ],
+            "output": [
+                "${namespace}:${material}_helmet",
+                "${namespace}:${material}_chestplate",
+                "${namespace}:${material}_leggings",
+                "${namespace}:${material}_boots"
+            ]
+        },
+        "material": {
+            "input": [ "namespace", "id" ],
+            "output": [
+                "${namespace}:copper_${id}",
+                "${namespace}:iron_${id}",
+                "${namespace}:golden_${id}",
+                "${namespace}:diamond_${id}",
+                "${namespace}:netherite_${id}"
+            ]
         }
-    },
+},
     "sequence": [
         "// 常用原料",
         { "wood": ["minecraft", "spruce"] },
@@ -266,6 +296,77 @@
         "minecraft:cauldron",
         "minecraft:loom",
 
+        "// 装备",
+        { "tool_and_weapon":  ["minecraft", "wooden"] },
+        { "tool_and_weapon":  ["minecraft", "stone"] },
+        { "tool_and_weapon":  ["minecraft", "copper"] },
+        { "tool_and_weapon":  ["minecraft", "iron"] },
+        { "tool_and_weapon":  ["minecraft", "golden"] },
+        { "tool_and_weapon":  ["minecraft", "diamond"] },
+        { "tool_and_weapon":  ["minecraft", "netherite"] },
+        "minecraft:trident",
+        "minecraft:mace",
+        "minecraft:shield",
+        "minecraft:totem_of_undying",
+        "minecraft:bow",
+        "minecraft:crossbow",
+        "minecraft:arrow",
+        "minecraft:spectral_arrow",
+        "minecraft:wind_charge",
+        "minecraft:flint_and_steel",
+        "minecraft:fire_charge",
+        "minecraft:shears",
+        "minecraft:brush",
+        "minecraft:name_tag",
+        "minecraft:lead",
+        "minecraft:fishing_rod",
+        "minecraft:carrot_on_a_stick",
+        "minecraft:warped_fungus_on_a_stick",
+
+        { "armor":  ["minecraft", "leather"] },
+        { "armor":  ["minecraft", "chainmail"] },
+        { "armor":  ["minecraft", "copper"] },
+        { "armor":  ["minecraft", "iron"] },
+        { "armor":  ["minecraft", "golden"] },
+        { "armor":  ["minecraft", "diamond"] },
+        { "armor":  ["minecraft", "netherite"] },
+        "minecraft:elytra",
+        "minecraft:turtle_helmet",
+
+        "// 宠物装备",
+        "minecraft:leather_horse_armor",
+        { "material":  ["minecraft", "horse_armor"] },
+        "minecraft:wolf_armor",
+        { "material":  ["minecraft", "nautilus_armor"] },
+        "minecraft:saddle",
+        { "color":  ["minecraft", "harness"] },
+
+        "minecraft:ender_pearl",
+        "minecraft:ender_eye",
+
+        "minecraft:rail",
+        "minecraft:powered_rail",
+        "minecraft:detector_rail",
+        "minecraft:activator_rail",
+        "minecraft:minecart",
+        "minecraft:hopper_minecart",
+        "minecraft:chest_minecart",
+        "minecraft:furnace_minecart",
+        "minecraft:tnt_minecart",
+
+        "// 桶",
+        "minecraft:bucket",
+        "minecraft:water_bucket",
+        "minecraft:lava_bucket",
+        "minecraft:powder_snow_bucket",
+        "minecraft:milk_bucket",
+        "minecraft:cod_bucket",
+        "minecraft:salmon_bucket",
+        "minecraft:tropical_fish_bucket",
+        "minecraft:pufferfish_bucket",
+        "minecraft:axolotl_bucket",
+        "minecraft:tadpole_bucket",
+
         "// 蛙明灯",
         "minecraft:ochre_froglight",
         "minecraft:verdant_froglight",
@@ -408,6 +509,8 @@
         "minecraft:candle",
         { "color": ["minecraft", "candle"] },
         { "color": ["minecraft", "banner"] },
+        "minecraft:bundle",
+        { "color": ["minecraft", "bundle"] },
 
         "// 珊瑚",
         { "coral": ["minecraft", "coral_block"] },
