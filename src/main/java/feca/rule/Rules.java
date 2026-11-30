@@ -6,15 +6,12 @@ import carpet.api.settings.Validators;
 import feca.FeCA;
 import feca.function.block.*;
 import feca.function.command.*;
-import feca.function.config.ItemPickupRangeExtendMax;
+import feca.function.config.*;
 import feca.function.entity.*;
 import feca.function.fn.*;
-import feca.function.infinityInventory.CommandInfinityInventoryStorePicked;
-import feca.function.infinityInventory.CommandInfinityInventorySync;
-import feca.function.infinityInventory.InfinityInventoryCraftRecursionDepth;
-import feca.function.infinityInventory.InfinityInventoryMenu;
+import feca.function.infinityInventory.*;
 import feca.function.recipe.*;
-import feca.function.world.NoThunder;
+import feca.function.world.*;
 import feca.rule.option.*;
 import feca.rule.util.RuleImpl;
 import feca.rule.util.RuleImplBy;
@@ -91,6 +88,16 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL})
         @RuleImplBy(NoThunder.class)
         public static boolean noThunder = false;
+
+        /* ==================== 随即刻事件 ==================== */
+
+        // 地狱门随机刻抑制
+        // 阻止符合条件的地狱门处理随机刻
+        // 主要目的是抑制一些刷怪塔(各种y0切门)的地狱门随即刻生成僵尸猪灵
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(SuppressNetherPortalRandomTick.class)
+        public static SuppressNetherPortalRandomTickOptions
+                suppressNetherPortalRandomTick = SuppressNetherPortalRandomTickOptions.FALSE;
     }
 
     public static final class Entity {

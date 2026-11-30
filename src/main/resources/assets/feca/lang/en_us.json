@@ -2,6 +2,13 @@
     "carpet.rule.noThunder.name": "No Thunder",
     "carpet.rule.noThunder.desc": "Disables thunder caused by the weather cycle",
 
+    "carpet.rule.suppressNetherPortalRandomTick.name": "Suppress Nether Portal Random Tick",
+    "carpet.rule.suppressNetherPortalRandomTick.desc": "Prevents matching nether portal blocks from handling random ticks, so they stop spawning zombified piglins",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.1": "Values: FALSE does not suppress (default), TRUE always suppresses",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.2": "BELOW_128 / BELOW_0: suppress in any dimension when y is below 128 / 0",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.3": "NOT_NETHER: suppress outside the nether",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.4": "NOT_NETHER_AND_BELOW_128 / NOT_NETHER_AND_BELOW_0: suppress outside the nether when y is below 128 / 0",
+
     "carpet.rule.collectibleSpawnEgg.name": "Collectible Spawn Eggs",
     "carpet.rule.collectibleSpawnEgg.desc": "Allows players to obtain mob spawn eggs",
 

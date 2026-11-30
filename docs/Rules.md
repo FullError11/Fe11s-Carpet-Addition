@@ -9,6 +9,23 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 禁用天气循环造成的打雷，不影响引雷附魔等非天气途径产生的闪电。
 
+### 抑制地狱门随机刻 (`suppressNetherPortalRandomTick`)
+
+阻止符合条件的地狱门方块处理随机刻，从而不再由门方块生成僵尸猪灵。
+
+取值：
+
+- `FALSE` 不抑制（默认）
+- `TRUE` 总是抑制
+- `BELOW_128` 任何维度，y 低于 128 时抑制
+- `BELOW_0` 任何维度，y 低于 0 时抑制
+- `NOT_NETHER` 非地狱维度抑制
+- `NOT_NETHER_AND_BELOW_128` 非地狱维度且 y 低于 128 时抑制
+- `NOT_NETHER_AND_BELOW_0` 非地狱维度且 y 低于 0 时抑制
+
+> 判定是**单个门方块**：随机刻到来时按该方块自身的坐标与维度判断。
+> 因此一座跨越阈值的高门可能下部被抑制、上部仍在处理随机刻。
+
 ### 可采集生物蛋 (`collectibleSpawnEgg`)
 
 允许玩家获取生物的刷怪蛋，取值决定方式：`KILL` 用手持的精准采集物品击杀生物时掉落该生物的刷怪蛋；`BUCKET` 用空桶右键生物，收起生物并掉落其刷怪蛋。

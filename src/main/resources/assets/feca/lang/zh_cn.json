@@ -2,6 +2,13 @@
     "carpet.rule.noThunder.name": "阻止打雷",
     "carpet.rule.noThunder.desc": "禁用天气循环造成的打雷",
 
+    "carpet.rule.suppressNetherPortalRandomTick.name": "抑制地狱门随机刻",
+    "carpet.rule.suppressNetherPortalRandomTick.desc": "阻止符合条件的地狱门方块处理随机刻，从而不再生成僵尸猪灵",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.1": "取值: FALSE 不抑制 (默认), TRUE 总是抑制",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.2": "BELOW_128 / BELOW_0: 任何维度，y 低于 128 / 0 时抑制",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.3": "NOT_NETHER: 非地狱维度抑制",
+    "carpet.rule.suppressNetherPortalRandomTick.extra.4": "NOT_NETHER_AND_BELOW_128 / NOT_NETHER_AND_BELOW_0: 非地狱维度且 y 低于 128 / 0 时抑制",
+
     "carpet.rule.collectibleSpawnEgg.name": "可采集生物蛋",
     "carpet.rule.collectibleSpawnEgg.desc": "允许玩家获取生物的刷怪蛋",
 
