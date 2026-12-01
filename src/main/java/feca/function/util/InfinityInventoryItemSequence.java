@@ -788,7 +788,10 @@ public final class InfinityInventoryItemSequence {
                 warn("空气不能出现在序列中，已忽略: " + id);
                 return;
             }
-            if (positions.containsKey(item)) return; // 重复：保留第一次出现的位置
+            if (positions.containsKey(item)) {
+                warn("重复的物品 id: " + id);
+                return; // 重复：保留第一次出现的位置
+            }
 
             positions.put(item, items.size());
             items.add(item);
