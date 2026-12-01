@@ -505,13 +505,13 @@ public class InfinityInventory {
             };
 
             return Commands.literal("take")
-                    .then(createSubCommandTree.apply(false))
                     .then(Commands.literal("item")
                             .then(createSubCommandTree.apply(false))
                     )
                     .then(Commands.literal("box")
                             .then(createSubCommandTree.apply(true))
-                    );
+                    )
+                    .then(createSubCommandTree.apply(false));
         }
 
         private static ArgumentBuilder<CommandSourceStack, ?> takeToPointingContainer(CommandBuildContext buildContext) {
@@ -782,7 +782,7 @@ public class InfinityInventory {
                 return super.argumentType(ctx);
             }
         }
-        ItemArgument1 ITEM = new ItemArgument1("item");
+        ItemArgument1 ITEM = new ItemArgument1("item-id");
         IntegerExpressionArgument COUNT = new IntegerExpressionArgument("count") {
             @Override
             public RequiredArgumentBuilder<CommandSourceStack, ?> require() {
