@@ -3,6 +3,7 @@ package feca.function.recipe;
 import feca.FeCA;
 import feca.recipe.FeCARecipeManager;
 import feca.recipe.RecipeHandle;
+import feca.recipe.RecipeHandleList;
 import feca.recipe.builder.Remainder;
 import feca.recipe.builder.ShapelessRecipeBuilder;
 import feca.registry.RuleChangeCallbackRegistry;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FastOxidation implements RuleImpl {
-    private static final List<RecipeHandle<ShapelessRecipe>> RECIPE_HANDLES;
+    private static final RecipeHandleList<ShapelessRecipe> RECIPE_HANDLES;
 
     public static boolean isEnabled() { return Rules.Recipe.fastOxidation; }
 
@@ -34,8 +35,8 @@ public class FastOxidation implements RuleImpl {
     }
 
     private static void applyRuleState(boolean enable) {
-        if (enable) RECIPE_HANDLES.forEach(RecipeHandle::enable);
-        else RECIPE_HANDLES.forEach(RecipeHandle::disable);
+        if (enable) RECIPE_HANDLES.enable();
+        else RECIPE_HANDLES.disable();
     }
 
     @FunctionalInterface
@@ -44,7 +45,7 @@ public class FastOxidation implements RuleImpl {
     }
 
     /// @param path 为空则不添加后缀
-    static @NonNull @Unmodifiable List<RecipeHandle<ShapelessRecipe>> registerBlocks(
+    static @NonNull @Unmodifiable RecipeHandleList<ShapelessRecipe> registerBlocks(
             String path, WeatheringCopperCollectionByStateGetter byStateGetter) {
         var result = new ArrayList<RecipeHandle<ShapelessRecipe>>();
 
@@ -67,7 +68,7 @@ public class FastOxidation implements RuleImpl {
             }
         }
 
-        return result;
+        return RecipeHandleList.from(result);
     }
 
     @Contract("_, _ -> new")

@@ -8,9 +8,10 @@ import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.function.Function;
 
-public class ColorRecipeHandle<T extends Recipe<?>> implements Handle {
+public class ColorRecipeHandle<T extends Recipe<?>> implements Handle, Iterable<RecipeHandle<T>> {
     final ColorCollection<RecipeHandle<T>> recipes;
 
     public ColorRecipeHandle(ColorCollection<RecipeHandle<T>> recipes) {
@@ -30,16 +31,25 @@ public class ColorRecipeHandle<T extends Recipe<?>> implements Handle {
 
     @Override
     public void enable() {
-        recipes.forEach(RecipeHandle::enable);
+        if (FeCARecipeManager.enableAll(recipes.asList())) {
+            FeCARecipeManager.refreshSafe();
+        }
     }
 
     @Override
     public void disable() {
-        recipes.forEach(RecipeHandle::disable);
+        if (FeCARecipeManager.disableAll(recipes.asList())) {
+            FeCARecipeManager.refreshSafe();
+        }
     }
 
     @Override
     public boolean isEnabled() {
         return recipes.white().isEnabled();
+    }
+
+    @Override
+    public @NonNull Iterator<RecipeHandle<T>> iterator() {
+        return recipes.asList().iterator();
     }
 }

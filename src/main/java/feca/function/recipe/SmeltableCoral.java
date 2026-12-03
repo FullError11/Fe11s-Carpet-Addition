@@ -2,6 +2,7 @@ package feca.function.recipe;
 
 import feca.recipe.FeCARecipeManager;
 import feca.recipe.RecipeHandle;
+import feca.recipe.RecipeHandleList;
 import feca.recipe.builder.CookingRecipeBuilder;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.Rules;
@@ -12,11 +13,10 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
 import java.util.stream.Stream;
 
 public class SmeltableCoral implements RuleImpl {
-    private static final List<RecipeHandle<SmeltingRecipe>> HANDLES;
+    private static final RecipeHandleList<SmeltingRecipe> RECIPE_HANDLES;
     public static boolean isEnabled() {
         return Rules.Recipe.smeltableCoral;
     }
@@ -51,14 +51,14 @@ public class SmeltableCoral implements RuleImpl {
                 new CoralPair("horn_fan",   Items.HORN_CORAL_FAN,   Items.DEAD_HORN_CORAL_FAN)
         );
 
-        HANDLES = corals.map(CoralPair::registerRecipe).toList();
+        RECIPE_HANDLES = RecipeHandleList.from(corals.map(CoralPair::registerRecipe).toList());
 
         applyRuleState(isEnabled());
         RuleChangeCallbackRegistry.registerFor(SmeltableCoral.class, SmeltableCoral::applyRuleState, Boolean.class);
     }
 
     private static void applyRuleState(boolean enable) {
-        if (enable) HANDLES.forEach(RecipeHandle::enable);
-        else HANDLES.forEach(RecipeHandle::disable);
+        if (enable) RECIPE_HANDLES.enable();
+        else RECIPE_HANDLES.disable();
     }
 }

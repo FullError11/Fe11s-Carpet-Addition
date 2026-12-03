@@ -2,6 +2,7 @@ package feca.function.recipe;
 
 import feca.recipe.FeCARecipeManager;
 import feca.recipe.RecipeHandle;
+import feca.recipe.RecipeHandleList;
 import feca.recipe.builder.ShapelessRecipeBuilder;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.Rules;
@@ -13,15 +14,13 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-
 public class CraftableAmethystBud implements RuleImpl {
-    private static final List<RecipeHandle<ShapelessRecipe>> RECIPE_HANDLES;
+    private static final RecipeHandleList<ShapelessRecipe> RECIPE_HANDLES;
 
     public static boolean isEnabled() { return Rules.Recipe.craftableAmethystBud; }
 
     static {
-        RECIPE_HANDLES = List.of(
+        RECIPE_HANDLES = RecipeHandleList.of(
                 registerUpLevelRecipe("small_bud",  Items.SMALL_AMETHYST_BUD,  null),
                 registerUpLevelRecipe("medium_bud", Items.MEDIUM_AMETHYST_BUD, Items.SMALL_AMETHYST_BUD),
                 registerUpLevelRecipe("large_bud",  Items.LARGE_AMETHYST_BUD,  Items.MEDIUM_AMETHYST_BUD),
@@ -43,7 +42,7 @@ public class CraftableAmethystBud implements RuleImpl {
     }
 
     private static void applyRuleState(boolean enable) {
-        if (enable) RECIPE_HANDLES.forEach(RecipeHandle::enable);
-        else RECIPE_HANDLES.forEach(RecipeHandle::disable);
+        if (enable) RECIPE_HANDLES.enable();
+        else RECIPE_HANDLES.disable();
     }
 }

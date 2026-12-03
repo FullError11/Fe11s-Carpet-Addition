@@ -47,19 +47,17 @@ public class CarpetColorExtraction implements RuleImpl {
     }
 
     private static void applyRuleState(@NonNull ColorExtractionOptions option) {
-        switch (option) {
-            case FALSE: {
-                CRAFT_HANDLE.disable();
-                EXTRACTION_HANDLE.disable();
-            } break;
-            case CRAFT: {
-                CRAFT_HANDLE.enable();
-                EXTRACTION_HANDLE.disable();
-            } break;
-            case EXTRACTION: {
-                EXTRACTION_HANDLE.enable();
-                CRAFT_HANDLE.disable();
-            } break;
+        final boolean dirty = switch (option) {
+            case FALSE ->
+                    FeCARecipeManager.disableAll(CRAFT_HANDLE) | FeCARecipeManager.disableAll(EXTRACTION_HANDLE);
+            case CRAFT ->
+                    FeCARecipeManager.enableAll(CRAFT_HANDLE) | FeCARecipeManager.disableAll(EXTRACTION_HANDLE);
+            case EXTRACTION ->
+                    FeCARecipeManager.disableAll(CRAFT_HANDLE) | FeCARecipeManager.enableAll(EXTRACTION_HANDLE);
+        };
+
+        if (dirty) {
+            FeCARecipeManager.refreshSafe();
         }
     }
 }

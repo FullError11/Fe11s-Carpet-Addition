@@ -17,11 +17,15 @@ public class RecipeHandle<T extends Recipe<?>> implements Handle {
 
     @Override
     public void enable() {
-        FeCARecipeManager.enable(this);
+        if (FeCARecipeManager.enable(this)) {
+            FeCARecipeManager.refreshSafe();
+        }
     }
     @Override
     public void disable() {
-        FeCARecipeManager.disable(this);
+        if (FeCARecipeManager.disable(this)) {
+            FeCARecipeManager.refreshSafe();
+        }
     }
     @Override
     public boolean isEnabled() {

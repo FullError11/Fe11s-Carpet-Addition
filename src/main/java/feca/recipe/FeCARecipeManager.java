@@ -3,6 +3,7 @@ package feca.recipe;
 import feca.FeCA;
 import feca.mixin.accessor.RecipeManagerAccessor;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket;
 import net.minecraft.resources.ResourceKey;
@@ -111,19 +112,47 @@ public final class FeCARecipeManager {
     /* ==================== 句柄状态 ==================== */
 
     /// 启用（重复调用无副作用）。
-    static void enable(@NonNull RecipeHandle<?> handle) {
+    /// @apiNote 请使用 {@link #refreshSafe} 更新配方
+    /// @return 存在变化
+    public static boolean enable(@NonNull RecipeHandle<?> handle) {
         var entry = requireEntry(handle);
-        if (entry.enabled) return;
+        if (entry.enabled) return false;
         entry.enabled = true;
-        refreshSafe();
+        return true;
     }
 
-    /// 禁用。
-    static void disable(@NonNull RecipeHandle<?> handle) {
+    /// 启用（重复调用无副作用）。
+    /// @apiNote 请使用 {@link #refreshSafe} 更新配方
+    /// @return 存在变化
+    public static boolean enableAll(@NonNull Iterable<? extends RecipeHandle<?>> handles) {
+        boolean dirty = false;
+        for (RecipeHandle<?> handle : handles) {
+            dirty |= enable(handle);
+        }
+
+        return dirty;
+    }
+
+    /// 禁用（重复调用无副作用）。
+    /// @apiNote 请使用 {@link #refreshSafe} 更新配方
+    /// @return 存在变化
+    public static boolean disable(@NonNull RecipeHandle<?> handle) {
         var entry = requireEntry(handle);
-        if (!entry.enabled) return;
+        if (!entry.enabled) return false;
         entry.enabled = false;
-        refreshSafe();
+        return true;
+    }
+
+    /// 禁用（重复调用无副作用）。
+    /// @apiNote 请使用 {@link #refreshSafe} 更新配方
+    /// @return 存在变化
+    public static boolean disableAll(@NonNull Iterable<? extends RecipeHandle<?>> handles) {
+        boolean dirty = false;
+        for (RecipeHandle<?> handle : handles) {
+            dirty |= disable(handle);
+        }
+
+        return dirty;
     }
 
     static boolean isEnabled(@NonNull RecipeHandle<?> handle) {
@@ -169,7 +198,7 @@ public final class FeCARecipeManager {
 
     /* ==================== 运行时刷新 ==================== */
 
-    private static void refreshSafe() {
+    public static void refreshSafe() {
         var currentServer = server;
         // 数据包配方尚未加载：直接改写 recipe map 会把原版配方抹掉，等 apply 时统一注入
         if (currentServer == null || !recipesLoaded) return;
@@ -193,6 +222,18 @@ public final class FeCARecipeManager {
         var packet = new ClientboundUpdateRecipesPacket(
                 manager.getSynchronizedItemProperties(), manager.getSynchronizedStonecutterRecipes());
         for (var player : server.getPlayerList().getPlayers()) {
+            // 先让 Fabric 重发完整配方表（含 FeCA 运行时注入的配方），再发原版的更新包:
+            //
+            // 1.21.2 起原版更新包只带 property set 与切石机配方，不含完整配方表，
+            // 客户端收到它只会重建显示并通知 JEI 重启；
+            // 若此时同步表还是旧的（缺 FeCA 配方），
+            // JEI 就回落到客户端自带配方并提示 "server does not provide recipes"
+            // (https://github.com/FullError11/Fe11s-Carpet-Addition/issues/12)。
+
+
+            // 触发 SYNC_DATA_PACK_CONTENTS (即 Fabric 重发 ClientboundRecipeSyncPayload 的入口)。
+            ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.invoker().onSyncDataPackContents(player, false);
+
             player.connection.send(packet);
             syncRecipeBook(player);
         }
