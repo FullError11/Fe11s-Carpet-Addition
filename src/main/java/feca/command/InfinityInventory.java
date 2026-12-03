@@ -41,6 +41,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -836,14 +837,21 @@ public class InfinityInventory {
                 if (player == null) {
                     return builder.buildFuture();
                 }
-                var inventory = player.getInventory();
 
-                for (ItemStack stack : inventory.getNonEquipmentItems()) {
-                    if (stack.isEmpty()) continue;
-                    builder.suggest(stack.getItem().toString());
+                // 主手物品已经在 inventory 存在，但在前面提前注册，可以优化交互体验
+                suggestIfNonEmpty(builder, player.getItemInHand(InteractionHand.MAIN_HAND));
+                // 副手不存在于 inventory，需要额外添加
+                suggestIfNonEmpty(builder, player.getItemInHand(InteractionHand.OFF_HAND));
+
+                for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+                    suggestIfNonEmpty(builder, stack);
                 }
 
                 return builder.buildFuture();
+            }
+
+            private static void suggestIfNonEmpty(SuggestionsBuilder builder, @NonNull ItemStack stack) {
+                if (!stack.isEmpty()) builder.suggest(stack.getItem().toString());
             }
         }
         private static class InventoryItemPriority extends InventoryItemOnly {
