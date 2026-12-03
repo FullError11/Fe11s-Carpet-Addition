@@ -783,7 +783,7 @@ public class InfinityInventory {
             }
         }
         ItemArgument1 ITEM = new ItemArgument1("item-id");
-        IntegerExpressionArgument COUNT = new IntegerExpressionArgument("count") {
+        IntegerExpressionArgument COUNT = new IntegerExpressionArgument("item-count") {
             @Override
             public RequiredArgumentBuilder<CommandSourceStack, ?> require() {
                 return super.require().suggests((_, builder) -> {
