@@ -150,6 +150,9 @@
     "feca.msg.common.enterCommand": "Type the command into the chat box",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",
     "feca.msg.common.inventoryFull": "No space in inventory",
+    "feca.msg.common.count.box": "%d box",
+    "feca.msg.common.count.stack": "%d stack",
+    "feca.msg.common.count.item": "%d item",
 
     "feca.msg.cmd.util.requireExecByPlayer.err": "This command must be run by a player",
 
@@ -225,6 +228,7 @@
     "feca.msg.cmd.infinityInventory.takeToPointingContainer.noSpace": "Put failed: the container has no room for %s",
     "feca.msg.cmd.infinityInventory.count.fail": "Storage holds no %s",
     "feca.msg.cmd.infinityInventory.count.succ": "Storage holds %d × %s",
+    "feca.msg.cmd.infinityInventory.count.breakdown": "= %s",
     "feca.msg.cmd.infinityInventory.sync.full": "Requested a full sync",
     "feca.msg.cmd.infinityInventory.sync.partial": "Requested a partial sync",
     "feca.msg.cmd.infinityInventory.sync.fail": "Sync request failed: too frequent, or the client does not have this mod installed",
@@ -238,9 +242,6 @@
     "feca.msg.gui.infinityInventory.label.craftable": "Craftable: ",
     "feca.msg.gui.infinityInventory.label.craftableApprox": "Approx. craftable: ",
     "feca.msg.gui.infinityInventory.label.countPrefix": "= ",
-    "feca.msg.gui.infinityInventory.count.box": "%d box",
-    "feca.msg.gui.infinityInventory.count.stack": "%d stack",
-    "feca.msg.gui.infinityInventory.count.item": "%d item",
     "feca.msg.gui.infinityInventory.key.left": "Left click (Shift)",
     "feca.msg.gui.infinityInventory.key.right": "Right click (Shift)",
     "feca.msg.gui.infinityInventory.action.takeStack": "Take a stack to cursor (inventory)",

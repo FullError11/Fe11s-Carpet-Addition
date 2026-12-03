@@ -25,6 +25,7 @@ import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.network.InfinityInventoryNetworking;
 import feca.util.ContainerHelper;
 import feca.util.ContainerItemStackAccessor;
+import feca.util.ItemUtils;
 import feca.util.PlayerInventoryHelper;
 import feca.registry.RuleChangeCallbackRegistry;
 import feca.rule.option.CommandPermissionOptions;
@@ -41,6 +42,7 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -600,6 +602,12 @@ public class InfinityInventory {
                                 } else {
                                     var msg = Component.translatable(
                                             "feca.msg.cmd.infinityInventory.count.succ", count, name);
+
+                                    var breakdown = countBreakdown(template.item(), count);
+                                    if (breakdown != null) {
+                                        msg.append(breakdown);
+                                    }
+
                                     ctx.getSource().sendSystemMessage(msg);
                                 }
 
@@ -646,9 +654,15 @@ public class InfinityInventory {
                                 int shown = Math.min(templates.size(), MAX_VARIANTS_SHOWN);
                                 for (int i = 0; i < shown; i++) {
                                     var template = templates.get(i);
+                                    var entryCount = storage.getCount(template);
                                     var msg = Component.literal("▪ ")
                                             .append(template.newStack().getDisplayName().copy().withStyle(ChatFormatting.AQUA))
-                                            .append(" *" + storage.getCount(template));
+                                            .append(" *" + entryCount);
+
+                                    var breakdown = countBreakdown(item, entryCount);
+                                    if (breakdown != null) {
+                                        msg.append(breakdown);
+                                    }
                                     ctx.getSource().sendSystemMessage(msg);
                                 }
                                 if (templates.size() > shown) {
@@ -714,6 +728,19 @@ public class InfinityInventory {
             count += stack.getCount();
         }
         return count;
+    }
+
+    /// 命令输出用的数量换算「x盒y组z个」
+    ///
+    /// @return 数量不足以凑出一组（换算后与原始数量等价）时返回 {@code null}，
+    ///         调用方据此跳过该行，避免「1 个钻石」后面再跟一行「即 1个」
+    private static @Nullable Component countBreakdown(@NonNull Item item, int count) {
+        var text = ItemUtils.ConvertedStackInfo.of(item, count).toComponent();
+        if (text.getString().isEmpty()) return null;
+
+        return Component.literal(" (").withStyle(ChatFormatting.DARK_GRAY)
+                .append(text.copy().withStyle(ChatFormatting.AQUA))
+                .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     // ============================== 指向的容器 ==============================

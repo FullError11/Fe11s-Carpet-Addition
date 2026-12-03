@@ -6,10 +6,7 @@ import feca.function.util.InfinityInventoryStorage;
 import feca.function.util.InfinityInventoryStorage.ItemTemplate;
 import feca.rule.Rules;
 import feca.rule.util.RuleImpl;
-import feca.util.CraftingRecipeCaches;
-import feca.util.PlayerInventoryHelper;
-import feca.util.ContainerItemStackAccessor;
-import feca.util.ShulkerBoxPacker;
+import feca.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -1301,43 +1298,8 @@ public final class InfinityInventoryMenu extends ChestMenu implements RuleImpl {
 
         /// 「约 xx盒xx组xx个」分解行；不可堆叠、不足一组或只剩「个」时返回空组件
         static @NonNull Component buildCountBreakdown(@NonNull Item item, int count) {
-            if (count <= 0) return Component.empty();
-
-            int maxStack = item.getDefaultMaxStackSize();
-            if (maxStack <= 0) return Component.empty();
-
-            boolean canBeBoxed = !(Block.byItem(item) instanceof ShulkerBoxBlock);
-            int perBox = maxStack * ShulkerBoxBlockEntity.CONTAINER_SIZE;
-
-            if (maxStack > 1 && count < maxStack) return Component.empty();
-
-            int boxes = 0;
-            int remainder = count;
-            if (canBeBoxed && perBox > 0) {
-                boxes = count / perBox;
-                remainder = count % perBox;
-            }
-
-            int stacks = 0;
-            int items = remainder;
-            if (maxStack > 1) {
-                stacks = remainder / maxStack;
-                items = remainder % maxStack;
-            }
-
-            if (boxes == 0 && stacks == 0) return Component.empty();
-
-            // 按「盒 / 组 / 个」组合成可翻译文本
-            List<Component> parts = new ArrayList<>(3);
-            if (boxes > 0) parts.add(Component.translatable("feca.msg.gui.infinityInventory.count.box", boxes));
-            if (stacks > 0) parts.add(Component.translatable("feca.msg.gui.infinityInventory.count.stack", stacks));
-            if (items > 0) parts.add(Component.translatable("feca.msg.gui.infinityInventory.count.item", items));
-
-            MutableComponent text = Component.empty();
-            for (int i = 0; i < parts.size(); i++) {
-                if (i > 0) text.append(" ");
-                text.append(parts.get(i));
-            }
+            var text = ItemUtils.ConvertedStackInfo.of(item, count).toComponent();
+            if (text.getString().isEmpty()) return Component.empty();
 
             return line()
                     .append(label(Component.translatable("feca.msg.gui.infinityInventory.label.countPrefix")))
