@@ -334,7 +334,7 @@ public final class InfinityInventoryCraftHelper {
         /// 同 {@link #availableCount(Item, int)}，但显式指定整条递归链的「想要的产物」。
         ///
         /// @param wantOutput 本次递归想产出的物品，整条链上保持不变；
-        ///                   用于跳过「输入全是它」的配方（见 {@link #hasOnlyInput}）
+        ///                   用于跳过「输入包含它」的配方（见 {@link #containsInput}）
         private int availableCount(@NonNull Item item, int depth, @NonNull Item wantOutput) {
             int stock = storage.getCount(item);
             if (depth <= 0) return stock;
@@ -359,9 +359,10 @@ public final class InfinityInventoryCraftHelper {
                     CraftingInput input = CraftingRecipeCaches.Recipes.inputFor(holder, ingredientCounts);
                     if (input == null) continue;
 
-                    // 输入全是 目标产物：
-                    // 这是把刚产出的东西再当原料合回去（如 9 铁锭 -> 铁块 用于凑铁锭），直接跳过
-                    if (hasOnlyInput(input, wantOutput)) continue;
+                    // 递归路径上禁止「输入包含期望产物」的配方：
+                    // 如求 陶瓦 时命中 `染色陶瓦 + 水桶 -> 陶瓦`，而 染色陶瓦 又由 `陶瓦 + 染料` 合成，
+                    // 等于把同一份库存拆开再合回去，会把估算翻倍
+                    if (containsInput(input, wantOutput)) continue;
 
                     ItemStack output = holder.value().assemble(input);
                     if (output.isEmpty()) continue;
@@ -377,22 +378,23 @@ public final class InfinityInventoryCraftHelper {
             }
         }
 
-        /// 配方输入是否全部为 {@code item}（空槽不算）。
+        /// 配方输入是否包含 {@code item}（空槽不算）。
         ///
-        /// 例：想要「铁锭」时，`9 铁锭 -> 铁块` 的输入全是铁锭，
-        /// 属于把要产出的东西原样当作原料，会把同一份库存算两遍，必须跳过。
+        /// 递归展开里一旦允许「输入含期望产物」的配方，就会把期望产物拆成原料再合回来：
+        /// - `9 铁锭 -> 铁块` 用于凑铁锭（输入全是铁锭）
+        /// - `染色陶瓦 + 水桶 -> 陶瓦` 用于凑陶瓦，而染色陶瓦本身由 `陶瓦 + 染料` 合成
+        ///
+        /// 这类闭环会把同一份库存重复计入，导致估算翻倍，因此整条递归路径上都禁止。
+        /// 代价是「只能靠合成无限增长」的配方不再被估算，属于可接受取舍。
         ///
         /// @param input 已按当前可用量装配好的配方输入
         /// @param item  整条递归链想要的产物
-        private static boolean hasOnlyInput(@NonNull CraftingInput input, @NonNull Item item) {
-            boolean any = false;
+        private static boolean containsInput(@NonNull CraftingInput input, @NonNull Item item) {
             for (int i = 0; i < input.size(); i++) {
                 ItemStack stack = input.getItem(i);
-                if (stack.isEmpty()) continue;
-                if (!stack.is(item)) return false;
-                any = true;
+                if (!stack.isEmpty() && stack.is(item)) return true;
             }
-            return any;
+            return false;
         }
 
         /// 估算当前输入最多能合成多少次。
@@ -406,7 +408,7 @@ public final class InfinityInventoryCraftHelper {
             Map<Item, Integer> perCraft = netConsumptionPerCraft(recipe, input);
             if (perCraft.isEmpty()) return Integer.MAX_VALUE;
 
-            // 整条递归链「想要的产物」= 目标配方的产物，用于跳过输入全是它的配方
+            // 整条递归链「想要的产物」= 目标配方的产物，用于跳过输入包含它的配方
             ItemStack output = recipe.assemble(input);
             if (output.isEmpty()) return 0;
 
@@ -472,7 +474,7 @@ public final class InfinityInventoryCraftHelper {
         /// 同 {@link #ensureCount(Item, int, int, Consumer)}，但显式指定整条递归链的「想要的产物」。
         ///
         /// @param wantOutput 本次递归想产出的物品，整条链上保持不变；
-        ///                   用于跳过「输入全是它」的配方（见 {@link #hasOnlyInput}）
+        ///                   用于跳过「输入包含它」的配方（见 {@link #containsInput}）
         private void ensureCount(
                 @NonNull Item item, int needed, int depth, @NonNull Consumer<ItemStack> sideProductProcessor,
                 @NonNull Item wantOutput) {
@@ -484,7 +486,7 @@ public final class InfinityInventoryCraftHelper {
 
             try {
                 // 选「按当前可用量能合成最多次」的配方，避免选中深层根本凑不出的配方。
-                // 输入全是「想要的产物」的配方会把刚产出的东西再当原料合回去，直接跳过
+                // 输入包含「想要的产物」的配方会把期望产物拆开再合回来，直接跳过
                 var probeCounts = availableCountGetter(depth - 1, wantOutput);
                 RecipeHolder<CraftingRecipe> best = null;
                 int bestTimes = 0;
@@ -493,7 +495,7 @@ public final class InfinityInventoryCraftHelper {
                     if (times <= bestTimes) continue;
 
                     var probeInput = CraftingRecipeCaches.Recipes.inputFor(holder, probeCounts);
-                    if (probeInput == null || hasOnlyInput(probeInput, wantOutput)) continue;
+                    if (probeInput == null || containsInput(probeInput, wantOutput)) continue;
 
                     best = holder;
                     bestTimes = times;
