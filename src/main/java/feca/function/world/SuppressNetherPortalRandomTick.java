@@ -23,9 +23,9 @@ public class SuppressNetherPortalRandomTick implements RuleImpl {
             case TRUE -> true;
             case BELOW_128 -> pos.getY() < 128;
             case BELOW_0 -> pos.getY() < 0;
-            case NOT_NETHER -> Level.NETHER == dimension;
-            case NOT_NETHER_AND_BELOW_128 -> Level.NETHER == dimension && pos.getY() < 128;
-            case NOT_NETHER_AND_BELOW_0 -> Level.NETHER == dimension && pos.getY() < 0;
+            case NOT_NETHER -> Level.NETHER != dimension;
+            case NOT_NETHER_AND_BELOW_128 -> Level.NETHER != dimension && pos.getY() < 128;
+            case NOT_NETHER_AND_BELOW_0 -> Level.NETHER != dimension && pos.getY() < 0;
         };
     }
 }
