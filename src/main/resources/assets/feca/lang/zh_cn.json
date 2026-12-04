@@ -122,6 +122,9 @@
     "carpet.rule.commandItemPickupRangeExtend.extra.1": "重新登录后需要重新设置",
     "carpet.rule.commandItemPickupRangeExtend.extra.2": "只扩展水平范围；经验球一并受影响",
 
+    "carpet.rule.commandEndPortalTPRedirect.name": "endPortalTPRedirect 命令",
+    "carpet.rule.commandEndPortalTPRedirect.desc": "允许玩家执行 endPortalTPRedirect 命令以重定向区域内末地传送门的目标点",
+
     "carpet.rule.itemPickupRangeExtendMax.name": "拾取范围拓展上限",
     "carpet.rule.itemPickupRangeExtendMax.desc": "玩家可设置的最大额外水平拾取距离",
 
@@ -149,6 +152,7 @@
     "carpet.rule.smeltableCoral.desc": "允许在熔炉内将活珊瑚烧制为对应的死珊瑚",
 
     "feca.msg.common.enterCommand": "输入命令到聊天框",
+    "feca.msg.common.copyToClipboard": "点击以复制",
     "feca.msg.common.pageNumberOutOfRange": "页码 %d 不存在，请输入 %d ~ %d 间的数字",
     "feca.msg.common.inventoryFull": "背包内无空间",
     "feca.msg.common.count.box": "%d盒",
@@ -161,6 +165,20 @@
     "feca.msg.cmd.itemPickupRangeExtend.reset": "已关闭拾取范围拓展",
     "feca.msg.cmd.itemPickupRangeExtend.set": "已设置额外水平拾取距离为 %d",
     "feca.msg.cmd.itemPickupRangeExtend.capped": "无法设置为 %d：超过上限 %d",
+
+    "feca.msg.cmd.endPortalTPRedirect.add.succ": "%s 的 %s 区域被重定向到 %s",
+    "feca.msg.cmd.endPortalTPRedirect.add.fail": "添加失败: 该区域已存在、与其它区域重叠，或名称已被占用",
+    "feca.msg.cmd.endPortalTPRedirect.remove.area.succ": "移除了 %s 的 %s 区域",
+    "feca.msg.cmd.endPortalTPRedirect.remove.area.fail": "删除失败: 该区域不存在",
+    "feca.msg.cmd.endPortalTPRedirect.remove.all.succ": "移除了全部位于 %s 的重定向区域",
+    "feca.msg.cmd.endPortalTPRedirect.remove.all.fail": "移除失败: 在 %s 不存在任何重定向区域",
+    "feca.msg.cmd.endPortalTPRedirect.remove.name.succ": "移除了 %s 的 %s 区域 (%s)",
+    "feca.msg.cmd.endPortalTPRedirect.remove.name.fail": "删除失败: 未在 %s 找到名为 %s 的区域",
+    "feca.msg.cmd.endPortalTPRedirect.remove.here.succ": "移除了当前位置所在的 %d 个重定向区域",
+    "feca.msg.cmd.endPortalTPRedirect.remove.here.nonItem": "当前所在位置不存在任何重定向区域",
+    "feca.msg.cmd.endPortalTPRedirect.list.nonAreas": "在 %s 不存在任何重定向区域",
+    "feca.msg.cmd.endPortalTPRedirect.list.fns.remove": "删除",
+    "feca.msg.cmd.endPortalTPRedirect.illegalDimension": "只允许使用 minecraft:overworld 和 minecraft:the_end",
 
     "feca.msg.cmd.observerFreezeAreas.add.succ": "%s %s 间被设置为侦测器冻结区域",
     "feca.msg.cmd.observerFreezeAreas.add.fail": "添加失败: 该区域已存在",

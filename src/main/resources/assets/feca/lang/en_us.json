@@ -121,6 +121,9 @@
     "carpet.rule.commandItemPickupRangeExtend.extra.1": "The setting must be re-applied after logging in again",
     "carpet.rule.commandItemPickupRangeExtend.extra.2": "Only the horizontal range is extended; experience orbs are affected as well",
 
+    "carpet.rule.commandEndPortalTPRedirect.name": "endPortalTPRedirect command",
+    "carpet.rule.commandEndPortalTPRedirect.desc": "Allows players to run the endPortalTPRedirect command to redirect where end portals inside an area lead",
+
     "carpet.rule.itemPickupRangeExtendMax.name": "Pickup Range Extension Limit",
     "carpet.rule.itemPickupRangeExtendMax.desc": "Maximum extra horizontal pickup distance a player may set",
 
@@ -148,6 +151,7 @@
     "carpet.rule.smeltableCoral.desc": "Allows smelting live coral into the matching dead coral in a furnace",
 
     "feca.msg.common.enterCommand": "Type the command into the chat box",
+    "feca.msg.common.copyToClipboard": "Click to copy",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",
     "feca.msg.common.inventoryFull": "No space in inventory",
     "feca.msg.common.count.box": "%d box",
@@ -160,6 +164,20 @@
     "feca.msg.cmd.itemPickupRangeExtend.reset": "Pickup range extension disabled",
     "feca.msg.cmd.itemPickupRangeExtend.set": "Extra horizontal pickup distance set to %d",
     "feca.msg.cmd.itemPickupRangeExtend.capped": "Cannot set to %d: exceeds the limit of %d",
+
+    "feca.msg.cmd.endPortalTPRedirect.add.succ": "Redirected the area %s: %s to %s",
+    "feca.msg.cmd.endPortalTPRedirect.add.fail": "Add failed: that area already exists, overlaps another area, or the name is taken",
+    "feca.msg.cmd.endPortalTPRedirect.remove.area.succ": "Removed the area %s: %s",
+    "feca.msg.cmd.endPortalTPRedirect.remove.area.fail": "Remove failed: that area does not exist",
+    "feca.msg.cmd.endPortalTPRedirect.remove.all.succ": "Removed every redirect area in %s",
+    "feca.msg.cmd.endPortalTPRedirect.remove.all.fail": "Remove failed: %s has no redirect areas",
+    "feca.msg.cmd.endPortalTPRedirect.remove.name.succ": "Removed the area %s: %s (%s)",
+    "feca.msg.cmd.endPortalTPRedirect.remove.name.fail": "Remove failed: at %s there is no area named %s",
+    "feca.msg.cmd.endPortalTPRedirect.remove.here.succ": "Removed %d redirect area(s) covering your position",
+    "feca.msg.cmd.endPortalTPRedirect.remove.here.nonItem": "There is no redirect area at your position",
+    "feca.msg.cmd.endPortalTPRedirect.list.nonAreas": "There are no redirect areas in %s",
+    "feca.msg.cmd.endPortalTPRedirect.list.fns.remove": "Remove",
+    "feca.msg.cmd.endPortalTPRedirect.illegalDimension": "Only minecraft:overworld and minecraft:the_end are allowed",
 
     "feca.msg.cmd.observerFreezeAreas.add.succ": "Observer freeze area added at %s %s",
     "feca.msg.cmd.observerFreezeAreas.add.fail": "Add failed: that area already exists",

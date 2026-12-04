@@ -52,6 +52,26 @@ FeCA 的命令全部由 carpet 规则 `command*` 控制权限：规则值为 `tr
 > 权限由规则 `commandItemPickupRangeExtend`控制；  
 > 可设置的最大距离由规则 `itemPickupRangeExtendMax` 决定。  
 
+### `/endPortalTPRedirect`
+
+为**区域内的末地传送门**重新指定落点，替代原版固定的黑曜石平台。
+
+- `add [<维度>] <pos1> <pos2> <目标点> [名称]` 添加一条重定向；
+- `remove here` 删除脚下所在的重定向区域；
+- `remove [<维度>] <pos1> <pos2>` 按坐标删除；
+- `remove [<维度>] name <名称>` 按名称删除；
+- `remove [<维度>] all` 清空该维度的全部重定向；
+- `list [<维度>] [页码]` 分页列出（每页 10 条）。
+
+省略维度时使用执行者所在维度，因此控制台执行需要写明维度。
+维度只接受 `minecraft:overworld` 与 `minecraft:the_end`。
+
+> 权限由规则 `commandEndPortalTPRedirect` 控制。
+> 同一维度内的区域**不允许重叠**，`add` 会直接失败并提示原因（已存在 / 重叠 / 名称占用）。
+> 命中区域后：从主世界进入时目标点按末地坐标解释并自动生成黑曜石平台，朝向固定面朝西；
+> 从末地进入时目标点按重生维度坐标解释，朝向沿用玩家的重生朝向。
+> 未命中任何区域时完全回落到原版行为。
+
 ### `/infinityInventory`
 
 按**物品 + 数据组件**存取无限库存。

@@ -296,6 +296,10 @@ public final class Rules {
         @RuleImplBy(CommandItemPickupRangeExtend.class)
         public static CommandPermissionOptions commandItemPickupRangeExtend = CommandPermissionOptions.FALSE;
 
+        @Rule(categories = {FECA, COMMAND, CREATIVE})
+        @RuleImplBy(CommandEndPortalTPRedirect.class)
+        public static CommandPermissionOptions commandEndPortalTPRedirect = CommandPermissionOptions.FALSE;
+
     }
 
     public static final class Config {

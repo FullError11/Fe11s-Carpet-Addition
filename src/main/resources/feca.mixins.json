@@ -18,6 +18,8 @@
         "block.PotBreakingDropMode_DecoratedPotBlockMixin",
         "block.RipenableCactus_CactusBlockMixin",
         "block.RipenableSugarcane_SugarCaneBlockMixin",
+        "command.CommandEndPortalTPRedirect_EndPortalBlockMixin",
+        "command.CommandEndPortalTPRedirect_TheEndPortalBlockEntityMixin",
         "command.CommandItemPickupRangeExtend_PlayerMixin",
         "command.CommandObserverFreezeAreas_LevelChunkMixin",
         "command.CommandObserverFreezeAreas_ObserverBlockMixin",

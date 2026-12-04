@@ -291,3 +291,20 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 - 玩家自己通过命令打开了开关;
 
 不支持杂盒(任何不纯净的带容器内容数据的物品)。
+
+### endPortalTPRedirect 命令 (`commandEndPortalTPRedirect`)
+
+允许玩家执行 `endPortalTPRedirect`，为**指定区域内的末地传送门**重新指定落点，
+替代原版固定的黑曜石平台。
+
+完整语法见 [Commands.md](Commands.md)。要点：
+
+- 区域与目标点**按维度分别存储**，同一维度内区域**不允许重叠**（重叠时 `add` 直接失败）；
+- 区域内的末地传送门方块被踏入时，玩家被送到该区域的目标点，而不是原版平台；
+- 从主世界进入时，目标点按**末地坐标**解释，并自动在目标点下方生成黑曜石平台，
+  避免落进虚空；朝向固定为面朝西；
+- 从末地进入时，目标点按**重生维度**（通常是主世界）的坐标解释，朝向沿用玩家的重生朝向；
+- 只接受 `minecraft:overworld` 与 `minecraft:the_end` 两个维度——末地传送门不在这两者之间时没有意义。
+
+> 数据持久化在世界的 `FeCAConfig.json` 的 `end_portal_tp_redirect` 键下，按维度分组。
+> 未命中任何区域时完全回落到原版行为，规则关闭亦同。
