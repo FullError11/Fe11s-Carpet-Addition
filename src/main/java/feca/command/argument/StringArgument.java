@@ -7,16 +7,16 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 
 /// {@link String} 类型的参数，仅限于 {@code word}
-/// @see StringArgumentType#word()
+/// @see StringArgumentType#string()
 @SuppressWarnings("unused")
-public class WordArgument extends AbstractArgument.NonBuildContext<String> {
-    public WordArgument(String name) {
+public class StringArgument extends AbstractArgument.NonBuildContext<String> {
+    public StringArgument(String name) {
         super(name);
     }
 
     @Override
     protected ArgumentType<?> argumentType() {
-        return StringArgumentType.word();
+        return StringArgumentType.string();
     }
 
     @Override

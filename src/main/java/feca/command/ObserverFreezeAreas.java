@@ -9,7 +9,7 @@ import feca.FeCA;
 import feca.command.argument.BlockPosArgument;
 import feca.command.argument.DimensionArgument;
 import feca.command.argument.IntegerArgument;
-import feca.command.argument.WordArgument;
+import feca.command.argument.StringArgument;
 import feca.command.util.DimensionGetter;
 import feca.command.util.PlayerExecutor;
 import feca.function.command.CommandObserverFreezeAreas;
@@ -524,7 +524,7 @@ public class ObserverFreezeAreas {
             BlockPosArgument POS2 = new BlockPosArgument("pos2");
             DimensionArgument DIMENSION = new DimensionArgument("dimension");
             IntegerArgument PAGE_NUMBER = IntegerArgument.withMin("page_number", 1);
-            WordArgument AREA_NAME = new WordArgument("name");
+            StringArgument AREA_NAME = new StringArgument("name");
         }
 
         private static @NonNull AABB getAABB(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
