@@ -5,10 +5,12 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-import com.mojang.datafixers.util.Pair;
 import feca.FeCA;
-import feca.command.argument.*;
+import feca.command.argument.BlockPosArgument;
+import feca.command.argument.DimensionArgument;
+import feca.command.argument.IntegerArgument;
+import feca.command.argument.WordArgument;
+import feca.command.util.DimensionGetter;
 import feca.command.util.PlayerExecutor;
 import feca.function.command.CommandObserverFreezeAreas;
 import feca.function.command.CommandObserverFreezeAreas.NameableAABB;
@@ -36,8 +38,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
+import static feca.command.util.CommandResult.FAILURE;
+import static feca.command.util.CommandResult.SUCCESS;
 import static feca.function.command.CommandObserverFreezeAreas.DIMENSION_MAP;
-import static feca.command.util.CommandResult.*;
+import static feca.util.ComponentUtils.AABB2Component;
 
 public class ObserverFreezeAreas {
     static {
@@ -92,16 +96,6 @@ public class ObserverFreezeAreas {
     }
 
     public static final int LIST_PAGE_ITEMS = 10;
-    public static @NonNull Component AABB2Component(@NonNull AABB aabb) {
-        return AABB2Component(PhysUtils.intAABBToBlockPoss(aabb));
-    }
-    private static @NonNull Component AABB2Component(@NonNull Pair<BlockPos, BlockPos> poss) {
-        return Component.literal("[")
-                .append(PhysUtils.blockPosToSignedComponent(poss.getFirst(), TextColor.AQUA))
-                .append(" -> ")
-                .append(PhysUtils.blockPosToSignedComponent(poss.getSecond(), TextColor.BLUE))
-                .append("]");
-    }
     @Contract(pure = true)
     public static ChatPaginator.@NonNull Item2ComponentCaster<NameableAABB> getAABB2ComponentCaster(ResourceKey<Level> dimension) {
         return (nameableAABB, index) -> {
@@ -180,7 +174,7 @@ public class ObserverFreezeAreas {
                 @Contract(pure = true)
                 static @NonNull Command<CommandSourceStack> create(DimensionGetter dimensionGetter, AreaNameGetter nameGetter) {
                     return ctx -> {
-                        var dimension = dimensionGetter.get(ctx);
+                        var dimension = dimensionGetter.getDimension(ctx);
                         var aabb = getAABB(ctx);
                         var name = nameGetter.get(ctx);
 
@@ -214,7 +208,7 @@ public class ObserverFreezeAreas {
 
             return Commands.literal("add")
                     .then(Arguments.DIMENSION.require()
-                            .then(requireUnnamedAreaAndExec.apply(DimensionGetter.FROM_ARGUMENT))
+                            .then(requireUnnamedAreaAndExec.apply(GET_DIMENSION_FROM_ARGUMENT))
                     )
                     .then(requireUnnamedAreaAndExec.apply(DimensionGetter.FROM_EXECUTOR));
         }
@@ -222,7 +216,7 @@ public class ObserverFreezeAreas {
             final Function<DimensionGetter, ArgumentBuilder<CommandSourceStack, ?>> requireAreaAndExec = dimensionGetter -> {
                 return Commands.literal("area").then(Arguments.POS1.require().then(Arguments.POS2.require()
                         .executes(context -> {
-                            var dimension = dimensionGetter.get(context);
+                            var dimension = dimensionGetter.getDimension(context);
                             var aabb = getAABB(context);
 
                             var dimensionStr = dimension.identifier().toString();
@@ -246,7 +240,7 @@ public class ObserverFreezeAreas {
 
             final Function<DimensionGetter, ArgumentBuilder<CommandSourceStack, ?>> removeAll = dimensionGetter -> {
                     return Commands.literal("all").executes(context -> {
-                        var dimension = dimensionGetter.get(context);
+                        var dimension = dimensionGetter.getDimension(context);
                         var entry = DIMENSION_MAP.tryGetEntry(dimension);
 
                         var dimensionStr = dimension.identifier().toString();
@@ -271,7 +265,7 @@ public class ObserverFreezeAreas {
             final Function<DimensionGetter, ArgumentBuilder<CommandSourceStack, ?>> removeNamed = dimensionGetter -> {
                 return Commands.literal("name").then(Arguments.AREA_NAME.require()
                         .suggests(((context, builder) -> {
-                            var dimension = dimensionGetter.get(context);
+                            var dimension = dimensionGetter.getDimension(context);
                             var names = DIMENSION_MAP.tryGetEntry(dimension).map(entry -> {
                                 return entry.access(o -> ((CommandObserverFreezeAreas.NameableAABBMap)o).names());
                             }).orElse(null);
@@ -279,7 +273,7 @@ public class ObserverFreezeAreas {
                             return SharedSuggestionProvider.suggest(names, builder);
                         }))
                         .executes(ctx -> {
-                            var dimension = dimensionGetter.get(ctx);
+                            var dimension = dimensionGetter.getDimension(ctx);
                             var entry = DIMENSION_MAP.tryGetEntry(dimension);
                             var name = AreaNameGetter.FROM_ARGUMENT.get(ctx);
 
@@ -312,9 +306,9 @@ public class ObserverFreezeAreas {
 
             return Commands.literal("remove")
                     .then(Arguments.DIMENSION.require()
-                            .then(requireAreaAndExec.apply(DimensionGetter.FROM_ARGUMENT))
-                            .then(removeAll.apply(DimensionGetter.FROM_ARGUMENT))
-                            .then(removeNamed.apply(DimensionGetter.FROM_ARGUMENT))
+                            .then(requireAreaAndExec.apply(GET_DIMENSION_FROM_ARGUMENT))
+                            .then(removeAll.apply(GET_DIMENSION_FROM_ARGUMENT))
+                            .then(removeNamed.apply(GET_DIMENSION_FROM_ARGUMENT))
                     )
                     .then(requireAreaAndExec.apply(DimensionGetter.FROM_EXECUTOR))
                     .then(removeAll.apply(DimensionGetter.FROM_EXECUTOR))
@@ -357,7 +351,7 @@ public class ObserverFreezeAreas {
             class ExecutorCreator {
                 static @NonNull Command<CommandSourceStack> create(DimensionGetter dimensionGetter, PageNumberGetter pageNumberGetter) {
                     return context -> {
-                        var dimension = dimensionGetter.get(context);
+                        var dimension = dimensionGetter.getDimension(context);
                         var entry = DIMENSION_MAP.getEntry(dimension);
 
                         var dimensionStr = dimension.identifier().toString();
@@ -404,9 +398,9 @@ public class ObserverFreezeAreas {
                             .executes(ExecutorCreator.create(DimensionGetter.FROM_EXECUTOR, PageNumberGetter.FROM_ARGUMENT))
                     )
                     .then(Arguments.DIMENSION.require()
-                            .executes(ExecutorCreator.create(DimensionGetter.FROM_ARGUMENT, PageNumberGetter.USE_DEFAULT))
+                            .executes(ExecutorCreator.create(GET_DIMENSION_FROM_ARGUMENT, PageNumberGetter.USE_DEFAULT))
                             .then(Arguments.PAGE_NUMBER.require()
-                                    .executes(ExecutorCreator.create(DimensionGetter.FROM_ARGUMENT, PageNumberGetter.FROM_ARGUMENT))
+                                    .executes(ExecutorCreator.create(GET_DIMENSION_FROM_ARGUMENT, PageNumberGetter.FROM_ARGUMENT))
                             )
                     );
         }
@@ -480,7 +474,7 @@ public class ObserverFreezeAreas {
 
             final Function<DimensionGetter, ArgumentBuilder<CommandSourceStack, ?>> single = dimensionGetter -> {
                 return Arguments.POS1.require().then(Arguments.POS2.require().executes(context -> {
-                    var dimension = dimensionGetter.get(context);
+                    var dimension = dimensionGetter.getDimension(context);
                     var aabb = getAABB(context);
 
                     var dimensionStr = dimension.identifier().toString();
@@ -499,7 +493,7 @@ public class ObserverFreezeAreas {
 
             final Function<DimensionGetter, ArgumentBuilder<CommandSourceStack, ?>> all = dimensionGetter -> {
                 return Commands.literal("all").executes(context -> {
-                    var dimension = dimensionGetter.get(context);
+                    var dimension = dimensionGetter.getDimension(context);
                     var dimensionStr = dimension.identifier().toString();
 
                     var changed = CommandObserverFreezeAreas.setAllRendered(dimension, rendered);
@@ -517,8 +511,8 @@ public class ObserverFreezeAreas {
             return Commands.literal(action)
                     .then(all.apply(DimensionGetter.FROM_EXECUTOR))
                     .then(Arguments.DIMENSION.require()
-                            .then(all.apply(DimensionGetter.FROM_ARGUMENT))
-                            .then(single.apply(DimensionGetter.FROM_ARGUMENT))
+                            .then(all.apply(GET_DIMENSION_FROM_ARGUMENT))
+                            .then(single.apply(GET_DIMENSION_FROM_ARGUMENT))
                     )
                     .then(single.apply(DimensionGetter.FROM_EXECUTOR));
         }
@@ -541,26 +535,8 @@ public class ObserverFreezeAreas {
         static int number2index(int number) { return number - 1; }
         static int index2number(int index)  { return index  + 1; }
 
-        @FunctionalInterface
-        private interface DimensionGetter {
-            ResourceKey<Level> get(@NonNull CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException;
 
-            DimensionGetter FROM_EXECUTOR = new DimensionGetter() {
-                private static final SimpleCommandExceptionType ERROR_NOT_PLAYER = new SimpleCommandExceptionType(() -> {
-                    return Component.translatable("feca.msg.cmd.observerFreezeAreas.getDimensionFromExectorFail").getString();
-                });
-
-                @Override
-                public @NonNull ResourceKey<Level> get(@NonNull CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-                    // 不要！不要！不要！关闭 level
-                    // noinspection resource
-                    return PlayerExecutor.tryGetPlayer(ctx)
-                            .map(player -> player.level().dimension())
-                            .orElseThrow(ERROR_NOT_PLAYER::create);
-                }
-            };
-            DimensionGetter FROM_ARGUMENT = Arguments.DIMENSION::getAsDimension;
-        }
+        public static final DimensionGetter GET_DIMENSION_FROM_ARGUMENT = Arguments.DIMENSION::getAsDimension;
 
         @FunctionalInterface
         private interface AreaNameGetter {
