@@ -9,6 +9,15 @@
     "carpet.rule.suppressNetherPortalRandomTick.extra.3": "NOT_NETHER: 非地狱维度抑制",
     "carpet.rule.suppressNetherPortalRandomTick.extra.4": "NOT_NETHER_AND_BELOW_128 / NOT_NETHER_AND_BELOW_0: 非地狱维度且 y 低于 128 / 0 时抑制",
 
+    "carpet.rule.cobbleGenForEndStone.name": "末地石刷石机",
+    "carpet.rule.cobbleGenForEndStone.desc": "在末地，水和岩浆相遇时将生成末地石",
+
+    "carpet.rule.cobbleGenForNetherrack.name": "下界岩刷石机",
+    "carpet.rule.cobbleGenForNetherrack.desc": "在下界，水和岩浆相遇时将生成下界岩",
+
+    "carpet.rule.cobbleGenForDeepslate.name": "深板岩刷石机",
+    "carpet.rule.cobbleGenForDeepslate.desc": "在主世界 y 低于 0 的区域，水和岩浆相遇时将生成深板岩圆石或深板岩",
+
     "carpet.rule.collectibleSpawnEgg.name": "可采集生物蛋",
     "carpet.rule.collectibleSpawnEgg.desc": "允许玩家获取生物的刷怪蛋",
 

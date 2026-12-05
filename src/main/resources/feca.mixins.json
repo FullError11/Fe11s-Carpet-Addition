@@ -23,6 +23,8 @@
         "command.CommandItemPickupRangeExtend_PlayerMixin",
         "command.CommandObserverFreezeAreas_LevelChunkMixin",
         "command.CommandObserverFreezeAreas_ObserverBlockMixin",
+        "common.CobbleGenCustomBlock_LavaFluidMixin",
+        "common.CobbleGenCustomBlock_LiquidBlockMixin",
         "debug.CommandsMixin",
         "entity.NoBabyNaturalSpawn_MobMixin",
         "entity.NoBabyNaturalSpawn_ZombieMixin",

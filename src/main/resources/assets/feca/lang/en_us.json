@@ -9,6 +9,15 @@
     "carpet.rule.suppressNetherPortalRandomTick.extra.3": "NOT_NETHER: suppress outside the nether",
     "carpet.rule.suppressNetherPortalRandomTick.extra.4": "NOT_NETHER_AND_BELOW_128 / NOT_NETHER_AND_BELOW_0: suppress outside the nether when y is below 128 / 0",
 
+    "carpet.rule.cobbleGenForEndStone.name": "Cobble Gen For End Stone",
+    "carpet.rule.cobbleGenForEndStone.desc": "In the end, water meeting lava generates end stone",
+
+    "carpet.rule.cobbleGenForNetherrack.name": "Cobble Gen For Netherrack",
+    "carpet.rule.cobbleGenForNetherrack.desc": "In the nether, water meeting lava generates netherrack",
+
+    "carpet.rule.cobbleGenForDeepslate.name": "Cobble Gen For Deepslate",
+    "carpet.rule.cobbleGenForDeepslate.desc": "Below y 0 in the overworld, water meeting lava generates cobbled deepslate or deepslate",
+
     "carpet.rule.collectibleSpawnEgg.name": "Collectible Spawn Eggs",
     "carpet.rule.collectibleSpawnEgg.desc": "Allows players to obtain mob spawn eggs",
 

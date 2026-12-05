@@ -98,6 +98,26 @@ public final class Rules {
         @RuleImplBy(SuppressNetherPortalRandomTick.class)
         public static SuppressNetherPortalRandomTickOptions
                 suppressNetherPortalRandomTick = SuppressNetherPortalRandomTickOptions.FALSE;
+
+        /* ==================== 刷石机 ==================== */
+
+        // 末地石刷石机
+        // 在末地，水和岩浆相遇将会生成末地石
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(CobbleGenForEndStone.class)
+        public static boolean cobbleGenForEndStone = false;
+
+        // 下界岩刷石机
+        // 在下界，水和岩浆相遇将会生成下界岩
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(CobbleGenForNetherrack.class)
+        public static boolean cobbleGenForNetherrack = false;
+
+        // 深板岩刷石机
+        // 在主世界y<0的区域，水和岩浆相遇将会生成深板岩或深板岩圆石
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(CobbleGenForDeepslate.class)
+        public static boolean cobbleGenForDeepslate = false;
     }
 
     public static final class Entity {
