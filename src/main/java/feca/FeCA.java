@@ -8,11 +8,9 @@ import feca.rule.util.RuleTranslator;
 import feca.util.ConfigManager;
 import feca.util.EndServerTickTaskQueue;
 import net.fabricmc.api.ModInitializer;
-
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
-
 import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
