@@ -47,11 +47,6 @@ FeCA 为了处理 java 的类懒初始化问题，设计了 `RuleImpl` 机制：
 
 ## Mixin 规范
 
-FeCA 追求尽可能少的在 mixin 内添加内容，
-所以大部分代码内容都会实现在 RuleImpl 类内，mixin 类仅进行调用。
-
-对于必须在 mixin 内完成的内容(如添加字段等)，一般按服务规则进行分块。
-
 对于 Mixin 类的命名，FeCA 要求必须采用 `{TARGET_CLASS}Mixin`；  
 对于明确服务于某一规则的 Mixin，要求采用 `{RULE_NAME}_{TARGET_CLASS}Mixin`，并放在对应规则分组的子包下。
 
