@@ -170,6 +170,10 @@ public final class Rules {
         @RuleImplBy(PotBreakingDropMode.class)
         public static PotBreakingDropModeOptions potBreakingDropMode = PotBreakingDropModeOptions.FALSE;
 
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(HardAnvil.class)
+        public static boolean hardAnvil = false;
+
         /* ==================== 骨粉 ==================== */
 
         @Rule(categories = {FECA, SURVIVAL})

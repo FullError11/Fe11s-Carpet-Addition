@@ -11,6 +11,7 @@
         "accessor.VillagerAccessor",
         "block.BetterGlowLichenCopy_GlowLichenBlockMixin",
         "block.BetterWheatRipen_CropBlockMixin",
+        "block.HardAnvil_FallingBlockEntityMixin",
         "block.HardTurtleEgg_RemoveBlockGoalMixin",
         "block.HardTurtleEgg_TurtleEggBlockMixin",
         "block.ImpactResistantPot_DecoratedPotBlockMixin",
