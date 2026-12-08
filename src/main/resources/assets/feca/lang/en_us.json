@@ -162,6 +162,9 @@
     "carpet.rule.smeltableCoral.name": "Smeltable Coral",
     "carpet.rule.smeltableCoral.desc": "Allows smelting live coral into the matching dead coral in a furnace",
 
+    "carpet.rule.smeltingGlassIntoQuartz.name": "Smelting Glass Into Quartz",
+    "carpet.rule.smeltingGlassIntoQuartz.desc": "Allows smelting glass into nether quartz in a furnace",
+
     "feca.msg.common.enterCommand": "Type the command into the chat box",
     "feca.msg.common.copyToClipboard": "Click to copy",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",

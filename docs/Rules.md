@@ -219,6 +219,10 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 允许在熔炉内把**活珊瑚**烧制为对应的**死珊瑚**。
 
+### 玻璃烧制为下界石英 (`smeltingGlassIntoQuartz`)
+
+允许在熔炉内把**玻璃**烧制为**下界石英**。
+
 ### 拾取范围拓展上限 (`itemPickupRangeExtendMax`)
 
 玩家可设置的最大额外水平拾取距离（掉落物与经验球）。
