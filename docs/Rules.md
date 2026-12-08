@@ -223,6 +223,22 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 允许在熔炉内把**玻璃**烧制为**下界石英**。
 
+### 更好的矿车变体配方 (`betterRecipeForMinecartVariants`)
+
+矿车变体可以直接用**铁锭 + 核心方块**合成：
+
+<table style="margin: 0 auto; text-align: center;">
+    <tr><td>铁锭</td> <td>核心方块</td> <td>铁锭</td></tr>
+    <tr><td>铁锭</td> <td>铁锭</td> <td>铁锭</td></tr>
+</table>
+
+| 矿车     | 核心方块 |
+|--------|------|
+| 运输矿车   | 箱子   |
+| 动力矿车   | 熔炉   |
+| 漏斗矿车   | 漏斗   |
+| TNT 矿车 | TNT  |
+
 ### 拾取范围拓展上限 (`itemPickupRangeExtendMax`)
 
 玩家可设置的最大额外水平拾取距离（掉落物与经验球）。

@@ -165,6 +165,9 @@
     "carpet.rule.smeltingGlassIntoQuartz.name": "Smelting Glass Into Quartz",
     "carpet.rule.smeltingGlassIntoQuartz.desc": "Allows smelting glass into nether quartz in a furnace",
 
+    "carpet.rule.betterRecipeForMinecartVariants.name": "Better Recipe For Minecart Variants",
+    "carpet.rule.betterRecipeForMinecartVariants.desc": "Minecart variants can be crafted straight from iron ingots plus their core block, skipping the minecart step",
+
     "feca.msg.common.enterCommand": "Type the command into the chat box",
     "feca.msg.common.copyToClipboard": "Click to copy",
     "feca.msg.common.pageNumberOutOfRange": "Page %d does not exist; enter a number between %d and %d",

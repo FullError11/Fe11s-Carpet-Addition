@@ -305,6 +305,10 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL, RECIPE})
         @RuleImplBy(SmeltingGlassIntoQuartz.class)
         public static boolean smeltingGlassIntoQuartz = false;
+
+        @Rule(categories = {FECA, SURVIVAL, RECIPE})
+        @RuleImplBy(BetterRecipeForMinecartVariants.class)
+        public static boolean betterRecipeForMinecartVariants = false;
     }
 
     public static final class Command {

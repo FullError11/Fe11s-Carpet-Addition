@@ -166,6 +166,9 @@
     "carpet.rule.smeltingGlassIntoQuartz.name": "玻璃烧制为下界石英",
     "carpet.rule.smeltingGlassIntoQuartz.desc": "允许在熔炉内将玻璃烧制为下界石英",
 
+    "carpet.rule.betterRecipeForMinecartVariants.name": "更好的矿车变体配方",
+    "carpet.rule.betterRecipeForMinecartVariants.desc": "矿车变体可以直接用铁锭与核心方块合成，无需先合成矿车",
+
     "feca.msg.common.enterCommand": "输入命令到聊天框",
     "feca.msg.common.copyToClipboard": "点击以复制",
     "feca.msg.common.pageNumberOutOfRange": "页码 %d 不存在，请输入 %d ~ %d 间的数字",
