@@ -25,6 +25,7 @@
         "command.CommandObserverFreezeAreas_ObserverBlockMixin",
         "common.CobbleGenCustomBlock_LavaFluidMixin",
         "common.CobbleGenCustomBlock_LiquidBlockMixin",
+        "common.MineableBlock_BlockMixin",
         "debug.CommandsMixin",
         "entity.NoBabyNaturalSpawn_MobMixin",
         "entity.NoBabyNaturalSpawn_ZombieMixin",

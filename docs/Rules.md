@@ -87,6 +87,12 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 当对发光地衣使用骨粉时，将直接掉落一个。
 
+### 可挖掘紫水晶母岩 (`mineableBuddingAmethyst`)
+
+允许把紫水晶母岩挖下来。
+
+> 紫水晶母岩要求**镐类工具**才能掉落，等级不足时即使规则开启也不会掉落。
+
 ### 冰冰冰 (`fakeBrittleIce`)
 
 引入类似 26.4 脆冰的生成机制，但生成的是冰：水流流到蓝冰相邻位置时结冰。

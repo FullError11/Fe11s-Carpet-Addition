@@ -192,6 +192,12 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL})
         @RuleImplBy(BetterGlowLichenCopy.class)
         public static boolean betterGlowLichenCopy = false;
+
+        /* ==================== 挖掘 ==================== */
+
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(MineableBuddingAmethyst.class)
+        public static MineableBlockOptions mineableBuddingAmethyst = MineableBlockOptions.FALSE;
     }
 
     public static final class Fn {
