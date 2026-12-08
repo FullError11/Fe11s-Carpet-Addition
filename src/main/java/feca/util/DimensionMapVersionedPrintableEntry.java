@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 
 @SuppressWarnings("unused")
 public class DimensionMapVersionedPrintableEntry<T, S extends Collection<T>> extends DimensionMap.Entry.Printable<T, S> {
@@ -97,6 +98,14 @@ public class DimensionMapVersionedPrintableEntry<T, S extends Collection<T>> ext
         return result;
     }
 
+    @Override
+    public boolean removeIf(Predicate<T> filter) {
+        if (super.removeIf(filter)) {
+            changed();
+            return true;
+        }
+        return false;
+    }
 
     @Contract("_, _ -> new")
     public static <T, S extends Collection<T>> @NonNull DimensionMap<T, DimensionMapVersionedPrintableEntry<T, S>> createMap(

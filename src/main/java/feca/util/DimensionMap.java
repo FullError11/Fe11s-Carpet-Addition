@@ -98,6 +98,15 @@ public class DimensionMap<T, E extends DimensionMap.Entry<T>> implements Iterabl
             }
 
             @Override
+            public boolean removeIf(Predicate<T> filter) {
+                if (super.removeIf(filter)) {
+                    CHAT_PAGES.reset();
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
             public <R> R modify(@NonNull Accessor<R> modifier) {
                 CHAT_PAGES.reset();
                 return super.modify(modifier);
