@@ -196,6 +196,10 @@ public final class Rules {
         @Rule(categories = {FECA, SURVIVAL})
         @RuleImplBy(BetterGlowLichenCopy.class)
         public static boolean betterGlowLichenCopy = false;
+        
+        @Rule(categories = {FECA, SURVIVAL})
+        @RuleImplBy(CopyableSapling.class)
+        public static boolean copyableSapling = false;
 
         /* ==================== 挖掘 ==================== */
 

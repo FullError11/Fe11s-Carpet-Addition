@@ -47,6 +47,9 @@
     "carpet.rule.betterGlowLichenCopy.name": "Better Glow Lichen Copy",
     "carpet.rule.betterGlowLichenCopy.desc": "Using bone meal on glow lichen drops 1 glow lichen directly",
 
+    "carpet.rule.copyableSapling.name": "Copyable Sapling",
+    "carpet.rule.copyableSapling.desc": "Using bone meal on a sapling with obsidian right above it drops one sapling of the same kind",
+
     "carpet.rule.mineableBuddingAmethyst.name": "Mineable Budding Amethyst",
     "carpet.rule.mineableBuddingAmethyst.desc": "Allows players to mine budding amethyst and pick it up",
 

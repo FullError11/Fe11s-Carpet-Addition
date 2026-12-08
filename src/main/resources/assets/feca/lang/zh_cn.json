@@ -47,6 +47,9 @@
     "carpet.rule.betterGlowLichenCopy.name": "更好的发光地衣复制",
     "carpet.rule.betterGlowLichenCopy.desc": "当对发光地衣使用骨粉时，将直接掉落一个",
 
+    "carpet.rule.copyableSapling.name": "可复制树苗",
+    "carpet.rule.copyableSapling.desc": "当树苗正上方是黑曜石时，对其使用骨粉将产生一个自身掉落物",
+
     "carpet.rule.mineableBuddingAmethyst.name": "可挖掘紫水晶母岩",
     "carpet.rule.mineableBuddingAmethyst.desc": "允许玩家把紫水晶母岩挖下来",
 

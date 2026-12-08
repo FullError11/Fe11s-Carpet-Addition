@@ -87,6 +87,10 @@ FeCA 的规则全部是 [carpet](https://github.com/gnembon/fabric-carpet) 规�
 
 当对发光地衣使用骨粉时，将直接掉落一个。
 
+### 可复制树苗 (`copyableSapling`)
+
+当树苗**正上方是黑曜石**时，对其使用骨粉将直接掉落 1 个同种树苗。
+
 ### 可挖掘紫水晶母岩 (`mineableBuddingAmethyst`)
 
 允许把紫水晶母岩挖下来。
